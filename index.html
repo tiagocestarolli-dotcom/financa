@@ -3692,6 +3692,48 @@ html[data-theme="escuro"] .app-header { border-radius: 0; margin-bottom: 0; back
 .rex-picker-header { flex: none; }
 #rexPickerContent { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .rex-picker-footer { flex: none; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: inherit; }
+/* v0.85.0 — lançamento dividido */
+.dv-modal .rex-picker { padding-bottom: 8px; }
+.dv-parte { border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin-bottom: 12px; background: var(--bg-elevated); display: flex; flex-direction: column; gap: 10px; }
+.dv-parte-top { display: flex; align-items: center; gap: 10px; }
+.dv-parte-n { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-mute); flex: none; }
+.dv-valor { flex: 1; min-width: 0; }
+.dv-valor input { font-size: 16px; }
+.dv-rm { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink-mute); font-size: 18px; line-height: 1; padding: 0; cursor: pointer; }
+.dv-subnova { display: flex; gap: 8px; align-items: center; }
+.dv-subnova input { flex: 1; min-width: 0; }
+.dv-subnova .btn { width: auto; padding: 9px 12px; font-size: 13px; }
+.dv-add { width: 100%; padding: 11px; border: 1px dashed var(--line); border-radius: var(--r); background: none; color: var(--gold-ink, var(--ink-soft)); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: var(--font-body); margin-bottom: 12px; }
+.dv-resto { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--r); background: color-mix(in srgb, var(--flow-in) 10%, var(--bg-elevated)); border: 1px solid color-mix(in srgb, var(--flow-in) 24%, transparent); }
+.dv-resto.neg { background: color-mix(in srgb, var(--flow-out) 12%, var(--bg-elevated)); border-color: color-mix(in srgb, var(--flow-out) 30%, transparent); }
+.dv-resto-l { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-mute); }
+.dv-resto-c { font-size: 13.5px; color: var(--ink); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+.dv-resto-c i, .dv-det-row i { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.dv-resto b { font-size: 16px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.dv-resto.neg b { color: var(--flow-out); }
+.dv-desfazer { margin-right: auto; }
+.dv-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold, #c9a45c) 55%, transparent); background: color-mix(in srgb, var(--gold, #c9a45c) 14%, transparent); color: var(--gold-ink, #c9a45c); cursor: pointer; width: auto; line-height: 1.5; font-family: var(--font-body); vertical-align: middle; }
+.dv-chip .mico { width: 12px; height: 12px; }
+.dv-chip.on { background: color-mix(in srgb, var(--gold, #c9a45c) 30%, transparent); }
+.dv-det { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.35; text-align: left; font-family: var(--font-body); font-style: normal; }
+.dv-det[hidden] { display: none; }
+.gasto-row.tem-dv { flex-wrap: wrap; }
+.gasto-row > .dv-det { flex: 0 0 100%; margin: 2px 0 0 42px; max-width: calc(100% - 42px); }
+.dv-det-row { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline; opacity: .78; }
+.dv-det-row.atual { opacity: 1; font-weight: 600; }
+.dv-det-row i { position: static; transform: translateY(-1px); }
+.dv-det-n { min-width: 0; overflow-wrap: anywhere; }
+.dv-det-n em { font-style: normal; font-size: 11px; opacity: .75; }
+.dv-det-row b, .dv-det-tot b { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.dv-det-tot { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-top: 6px; opacity: .7; font-size: 11.5px; }
+.dv-resumo { font-size: 12px; color: var(--ink-soft); margin-top: 6px; line-height: 1.45; display: flex; gap: 6px; align-items: flex-start; }
+.dv-resumo .mico { width: 13px; height: 13px; flex: none; margin-top: 2px; }
+.dv-form-box { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.dv-form-btn { width: auto; flex: none; padding: 8px 12px; font-size: 13px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold, #c9a45c) 55%, transparent); background: none; color: var(--gold-ink, #c9a45c); font-weight: 600; cursor: pointer; font-family: var(--font-body); display: inline-flex; align-items: center; gap: 6px; }
+.dv-form-btn .mico { width: 14px; height: 14px; }
+.dv-form-box .dv-resumo { margin-top: 0; flex: 1; min-width: 0; }
+.rex-act.dv { color: var(--gold-ink, #c9a45c); }
+@media print { .dv-chip, .dv-det { display: none !important; } }
 
 /* ============================================================
    RELATÓRIOS — Fatia 5.1 (v0.16.0)
@@ -5863,7 +5905,7 @@ html:not([data-theme="escuro"]) .cat-empty, html:not([data-theme="escuro"]) .emp
 
 <div style="height: 28px;"></div>
 <div class="center muted" id="appVersionTag" style="font-size:12px;">
-  Finança · v0.84.1 · Cabeçalho dos relatórios: valores grandes não saem mais do cartão no celular (em tela estreita os três valores ficam um embaixo do outro) · v0.84.0 · Dados divididos por mês na nuvem (gastos, entradas e transferências num documento por mês; o limite de 1 MB passa a valer para cada um), com cópia completa automática antes da divisão; cópia na nuvem diária e antes de cada importação de extrato ou fatura, últimas 14, guardada em pedaços · v0.83.0 · Sincronização: quando os dois aparelhos mudam o mesmo item, fica a versão gravada por último (antes ficava a do aparelho que abria depois, mesmo desatualizado); diário de cada sincronização e Auditoria de sincronização em Config › Backup & dados, com saldo por conta, item a item (sumiu, novo, mudou) e restaurar; tamanho dos dados na nuvem com o limite de 1 MB · v0.82.4 · Classificar (fila do extrato): o miolo rola e os botões salvar e cancelar ficam sempre visíveis · v0.82.3 · Extrato Itaú no layout novo (nov/2026): saldo do dia não vira mais entrada, descrições em várias linhas são lidas (antes sumiam), PIX agendados e linhas do mês anterior ficam fora, rendimento reconhecido, aplicação/resgate e transferência para você mesmo ignorados por padrão, conciliação de saldo · v0.82.2 · Listas de Configurações legíveis no celular (gastos fixos, grupos, subcategorias, fontes, investimentos): nome inteiro em até duas linhas, valor ao lado e botões numa linha própria; títulos dos quadros de explicação visíveis · v0.82.1 · IR no Fluxo de Caixa: Marina e Heitor como seus dependentes; a Juliana aparece à parte, fora do total da sua declaração · v0.82.0 · Orçamento por tipo de gasto: limite mensal da família por subcategoria (Config › Planejamento, ou no detalhe do tipo de gasto), com o anel do Início mostrando quanto já foi usado e o detalhe mostrando quanto resta e se a projeção passa do limite · Fluxo de Caixa com a taxa de poupança (mês a mês e média dos meses fechados, investimento conta como poupado) e os gastos dedutíveis no IR do ano por pessoa (saúde sem teto, educação com teto de R$ 3.561,50) · v0.81.0 · Fluxo de Caixa trata o mês em curso como parcial (sem alerta de saldo negativo, com a média de entradas como referência); tela Gastos & Saídas sem o top 10 e o top nomes repetidos, grupos e identificações só quando existem · Relatórios na identidade navy: capa navy com fios dourados, títulos em Marcellus sem emoji, valores em cor neutra (coral só para alerta), texto secundário com contraste adequado; Fluxo de Caixa abre com o Tiago incluído; coluna Média preenchida no quem gastou · Relatório da família abre com o painel do Início: total com média, projeção e pago × a pagar, colunas dos 6 meses + o mês com valores, painéis por pessoa e por tipo de gasto (com quem gastou); capa com os mesmos rótulos da tela · Projeção do mês usa as faturas: com a fatura do cartão já importada, o cartão entra pelo valor real e só o débito é projetado pela média; cartão sem fatura ainda soma a média dele · Faturas futuras: na aba Cartões, quanto cada fatura vai custar nos próximos 12 meses (parcelas e fixos registrados + assinaturas estimadas), detalhe por mês e parcelamentos em curso com o mês em que terminam · Olho único no topo do Início: esconde e mostra todos os valores da família de uma vez (total, colunas, cartões, pessoa, listas) e fica sempre visível · Médias a partir de maio/2026: meses anteriores (só entradas de IR e gastos de teste) continuam nos gráficos mas ficam fora de médias, tendências e projeções — ajustável em Config · Cópias de segurança na nuvem: cópia automática semanal dos dados na sua conta (últimas 8), "fazer uma cópia agora" e restaurar em Config › Backup & dados · Correções da auditoria: estornos pareados no Sicoob e BTG, ano certo nas faturas de janeiro, Início atualiza ao reclassificar, app mais leve (sem Chart.js, PDF.js sob demanda), textos do regime do cartão · Início: total separado em pago × a pagar (toque abre as contas do mês) · cartão "Contas a vencer" com atrasadas, vence hoje e próximos 3 dias, e botão pagar · Sincronização: fim do loop "Dados atualizados de outro dispositivo" (comparação canônica, eco da própria gravação reconhecido) e baixa de pagamento que não pegava · projeção não conta mais os fixos duas vezes · Valores nas colunas dos gráficos do Início (rótulo curto em cima de cada coluna; tocar ou passar o mouse mostra o valor cheio, e no mês atual realizado + projeção) · Início: colunas dos últimos meses da pessoa selecionada (Casa, Marina, Heitor, Juliana) abaixo das abas, com realizado, projeção e média, animadas a cada troca · Início: linha de tendência substituída por colunas dos últimos 6 meses + atual (realizado sólido, projeção hachurada, média tracejada) · extrato e listas cronológicas legíveis nos sheets, com logos dos bancos e ícones de traço · Listas por subcategoria em caixas escuras (Início e Meus Gastos) · abertura em navy com barras da paleta · Logos do Itaú, Sicoob e BTG nas contas (lista, detalhe, chips de conta e resumo de importação) · Sheets e formulários em navy: campos escuros com foco dourado, chips e subcategorias com as cores da paleta (seleção na cor da pessoa, invest em azul), botão principal dourado · chip "— sem grupo —" legível · ícones de pessoa no formulário de gasto</div>
+  Finança · v0.85.0 · Lançamento dividido: botão "dividir" no gasto (ao lançar ou editar), na fila do extrato e na revisão da fatura — separa parte do valor para outra pessoa ou outro tipo de gasto (ex.: whey do Tiago ou ração do Bud dentro da compra do supermercado) sem mudar o total, que continua batendo com o extrato; o restante fica na classificação do gasto; Início, listas e relatórios contam cada parte onde ela pertence; chip "dividido" na linha mostra as partes; parcelas futuras herdam a divisão · v0.84.1 · Cabeçalho dos relatórios: valores grandes não saem mais do cartão no celular (em tela estreita os três valores ficam um embaixo do outro) · v0.84.0 · Dados divididos por mês na nuvem (gastos, entradas e transferências num documento por mês; o limite de 1 MB passa a valer para cada um), com cópia completa automática antes da divisão; cópia na nuvem diária e antes de cada importação de extrato ou fatura, últimas 14, guardada em pedaços · v0.83.0 · Sincronização: quando os dois aparelhos mudam o mesmo item, fica a versão gravada por último (antes ficava a do aparelho que abria depois, mesmo desatualizado); diário de cada sincronização e Auditoria de sincronização em Config › Backup & dados, com saldo por conta, item a item (sumiu, novo, mudou) e restaurar; tamanho dos dados na nuvem com o limite de 1 MB · v0.82.4 · Classificar (fila do extrato): o miolo rola e os botões salvar e cancelar ficam sempre visíveis · v0.82.3 · Extrato Itaú no layout novo (nov/2026): saldo do dia não vira mais entrada, descrições em várias linhas são lidas (antes sumiam), PIX agendados e linhas do mês anterior ficam fora, rendimento reconhecido, aplicação/resgate e transferência para você mesmo ignorados por padrão, conciliação de saldo · v0.82.2 · Listas de Configurações legíveis no celular (gastos fixos, grupos, subcategorias, fontes, investimentos): nome inteiro em até duas linhas, valor ao lado e botões numa linha própria; títulos dos quadros de explicação visíveis · v0.82.1 · IR no Fluxo de Caixa: Marina e Heitor como seus dependentes; a Juliana aparece à parte, fora do total da sua declaração · v0.82.0 · Orçamento por tipo de gasto: limite mensal da família por subcategoria (Config › Planejamento, ou no detalhe do tipo de gasto), com o anel do Início mostrando quanto já foi usado e o detalhe mostrando quanto resta e se a projeção passa do limite · Fluxo de Caixa com a taxa de poupança (mês a mês e média dos meses fechados, investimento conta como poupado) e os gastos dedutíveis no IR do ano por pessoa (saúde sem teto, educação com teto de R$ 3.561,50) · v0.81.0 · Fluxo de Caixa trata o mês em curso como parcial (sem alerta de saldo negativo, com a média de entradas como referência); tela Gastos & Saídas sem o top 10 e o top nomes repetidos, grupos e identificações só quando existem · Relatórios na identidade navy: capa navy com fios dourados, títulos em Marcellus sem emoji, valores em cor neutra (coral só para alerta), texto secundário com contraste adequado; Fluxo de Caixa abre com o Tiago incluído; coluna Média preenchida no quem gastou · Relatório da família abre com o painel do Início: total com média, projeção e pago × a pagar, colunas dos 6 meses + o mês com valores, painéis por pessoa e por tipo de gasto (com quem gastou); capa com os mesmos rótulos da tela · Projeção do mês usa as faturas: com a fatura do cartão já importada, o cartão entra pelo valor real e só o débito é projetado pela média; cartão sem fatura ainda soma a média dele · Faturas futuras: na aba Cartões, quanto cada fatura vai custar nos próximos 12 meses (parcelas e fixos registrados + assinaturas estimadas), detalhe por mês e parcelamentos em curso com o mês em que terminam · Olho único no topo do Início: esconde e mostra todos os valores da família de uma vez (total, colunas, cartões, pessoa, listas) e fica sempre visível · Médias a partir de maio/2026: meses anteriores (só entradas de IR e gastos de teste) continuam nos gráficos mas ficam fora de médias, tendências e projeções — ajustável em Config · Cópias de segurança na nuvem: cópia automática semanal dos dados na sua conta (últimas 8), "fazer uma cópia agora" e restaurar em Config › Backup & dados · Correções da auditoria: estornos pareados no Sicoob e BTG, ano certo nas faturas de janeiro, Início atualiza ao reclassificar, app mais leve (sem Chart.js, PDF.js sob demanda), textos do regime do cartão · Início: total separado em pago × a pagar (toque abre as contas do mês) · cartão "Contas a vencer" com atrasadas, vence hoje e próximos 3 dias, e botão pagar · Sincronização: fim do loop "Dados atualizados de outro dispositivo" (comparação canônica, eco da própria gravação reconhecido) e baixa de pagamento que não pegava · projeção não conta mais os fixos duas vezes · Valores nas colunas dos gráficos do Início (rótulo curto em cima de cada coluna; tocar ou passar o mouse mostra o valor cheio, e no mês atual realizado + projeção) · Início: colunas dos últimos meses da pessoa selecionada (Casa, Marina, Heitor, Juliana) abaixo das abas, com realizado, projeção e média, animadas a cada troca · Início: linha de tendência substituída por colunas dos últimos 6 meses + atual (realizado sólido, projeção hachurada, média tracejada) · extrato e listas cronológicas legíveis nos sheets, com logos dos bancos e ícones de traço · Listas por subcategoria em caixas escuras (Início e Meus Gastos) · abertura em navy com barras da paleta · Logos do Itaú, Sicoob e BTG nas contas (lista, detalhe, chips de conta e resumo de importação) · Sheets e formulários em navy: campos escuros com foco dourado, chips e subcategorias com as cores da paleta (seleção na cor da pessoa, invest em azul), botão principal dourado · chip "— sem grupo —" legível · ícones de pessoa no formulário de gasto</div>
 
   </section>
 
@@ -7020,7 +7062,7 @@ function renderFamiliaTotalConsolidado() {
     total += tot.pago + tot.invest;
     totalPrevistoFam += tot.previsto;
     totalInvestFam += tot.invest;
-    totalLanc += state.gastos.filter(g => g.categoria === k && g.ym === ym && !g.isAjuste).length;
+    totalLanc += gastosAn().filter(g => g.categoria === k && g.ym === ym && !g.isAjuste).length;
   });
 
   /* Comparativo mês anterior (pago + invest vs pago + invest) */
@@ -7210,7 +7252,7 @@ function _pessoaColsHtml(cat, ym) {
   const ehAtual = ym === ymAtual;
   const yms = relYmsHistorico(ym, INI_HIST_MESES + 1);
   const porYm = {}; const porYmVar = {}; yms.forEach(y => { porYm[y] = 0; porYmVar[y] = 0; });
-  (state.gastos || []).forEach(g => {
+  gastosAn().forEach(g => {
     if (g.categoria !== cat || !(g.ym in porYm) || !_relGastoConta(g)) return;
     porYm[g.ym] += Number(g.valor) || 0;
     if (!_ehPrevisivel(g)) porYmVar[g.ym] += Number(g.valor) || 0;
@@ -7424,7 +7466,7 @@ function _iniDiasNoMes(ym) { const [y, m] = ym.split('-').map(Number); return ne
 /* mesmo recorte do total do topo: consumo da família (sem o Tiago), sem invest/ajuste/fatura */
 function _iniSplitHtml(ym, reveal) {
   let pago = 0, pend = 0, n = 0;
-  (state.gastos || []).forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym || REL_TIPO_CATS.indexOf(g.categoria) < 0 || !_relGastoConta(g)) return;
     const v = Number(g.valor) || 0;
     if (g.pago === false) { pend += v; n++; } else pago += v;
@@ -7498,7 +7540,7 @@ function _projRestante(filtro, meses, ym, diasMes, diaHoje, mediaTotal) {
   if (!meses || !meses.length) return (mediaTotal || 0) * frac;
   const set = new Set(meses);
   const deb = {}, card = {};
-  (state.gastos || []).forEach(g => {
+  gastosAn().forEach(g => {
     if (!set.has(g.ym) || !filtro(g) || _ehPrevisivel(g)) return;
     const v = Number(g.valor) || 0;
     if (g.cardId) { const c = card[g.cardId] || (card[g.cardId] = {}); c[g.ym] = (c[g.ym] || 0) + v; }
@@ -7515,7 +7557,7 @@ function _iniFiltroFamilia(g) { return REL_TIPO_CATS.indexOf(g.categoria) >= 0 &
 function _iniConsumoFamilia(yms) {
   const porYm = {}; const porCat = {}; const porYmVar = {};
   yms.forEach(y => { porYm[y] = 0; porYmVar[y] = 0; });
-  (state.gastos || []).forEach(g => {
+  gastosAn().forEach(g => {
     if (REL_TIPO_CATS.indexOf(g.categoria) < 0) return;
     if (!_relGastoConta(g)) return;
     if (!(g.ym in porYm)) return;
@@ -7533,7 +7575,7 @@ function renderInicioDash(forcar) {
   if (!host) return;
   const ym = famCurrentYM;
   /* v0.65.0: chave do que o dashboard mostra — se nada mudou, não anima de novo */
-  const _g = state.gastos || [];
+  const _g = gastosAn();
   let _soma = 0, _n = 0;
   const _ym0 = relYmsHistorico(ym, INI_HIST_MESES + 1)[0];
   let _pend = 0, _sig = 0x811c9dc5;
@@ -7744,7 +7786,7 @@ function _iniAbrirSubgrupo(subc, ym) {
   /* totais do subgrupo por mês e por pessoa (mesmo filtro do relatório) */
   const porYm = {}; const porCat = {}; const gastosMes = []; const porYmVar = {};
   yms.forEach(y => { porYm[y] = 0; porYmVar[y] = 0; });
-  (state.gastos || []).forEach(g => {
+  gastosAn().forEach(g => {
     if (g.subcategoria !== subc || REL_TIPO_CATS.indexOf(g.categoria) < 0 || !(g.ym in porYm) || !_relGastoConta(g)) return;
     const v = Number(g.valor) || 0;
     porYm[g.ym] += v;
@@ -8515,7 +8557,7 @@ function openUniversaisSheet() {
     b.onclick = async () => {
       const i = +b.dataset.rmU;
       if (u[i] === 'Outros') { toast('"Outros" não pode ser removida', 'error'); return; }
-      const using = state.gastos.some(g => g.subcategoria === u[i]);
+      const using = state.gastos.some(g => g.subcategoria === u[i] || (g.partes || []).some(p => p && p.subcategoria === u[i])); /* v0.85.0 */
       if (using) { toast('Há gastos usando esta subcategoria', 'error'); return; }
       const ok = await askConfirm({
         title: 'Remover subcategoria universal?',
@@ -10298,7 +10340,7 @@ function calcularCompromissos(ym, view, incluiParcelas) {
     return FAMILIA.includes(g.categoria) || g.categoria === 'tiago'; /* total */
   };
 
-  const todos = state.gastos.filter(g =>
+  const todos = gastosAn().filter(g =>
     g.ym === ym && !g.isAjuste && matchView(g)
   );
 
@@ -10882,7 +10924,7 @@ function relCategoriasIncluidas() {
 function relCalcCatSubcats(catKey, ym) {
   const buckets = new Map();
   let totalPago = 0, totalPrev = 0;
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.categoria !== catKey || g.ym !== ym) return;
     if (!_relGastoConta(g)) return;
     const sc = g.subcategoria || '—';
@@ -10906,7 +10948,7 @@ function relCalcCatSubcats(catKey, ym) {
 function relCalcSubcatsConsolidadas(ym, cats, limit) {
   limit = limit || 8;
   const buckets = new Map();
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_relGastoConta(g)) return;
@@ -10953,7 +10995,7 @@ function relCalcTipoGastoPorMembro(ym, ymsHist) {
     if (!mapa.has(sc)) mapa.set(sc, { nome: sc, total: 0, pago: 0, previsto: 0, porCat: {}, n: 0, porYm: {} });
     return mapa.get(sc);
   };
-  (state.gastos || []).forEach(g => {
+  gastosAn().forEach(g => {
     if (REL_TIPO_CATS.indexOf(g.categoria) < 0) return;
     if (!_relGastoConta(g)) return;
     const v = Number(g.valor) || 0;
@@ -11027,7 +11069,7 @@ function _relInvestChaveTipo(g) {
 function relCalcInvestPorTipo(ym, cats, limit) {
   limit = limit || 8;
   const buckets = new Map();
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_relGastoSaida(g)) return;
@@ -11061,7 +11103,7 @@ function relCalcHero(ym, cats) {
      Mantém pago/prev/fixos referentes APENAS ao consumo. pctFixos calculado
      sobre consumo (mais útil que sobre total). */
   let pago = 0, prev = 0, fixos = 0, invest = 0;
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_relGastoSaida(g)) return;
@@ -11088,7 +11130,7 @@ function relCalcTotalConsolidado(ym, cats) {
   const porCat = {};
   cats.forEach(k => { porCat[k] = { pago: 0, previsto: 0, total: 0 }; });
   let invest = 0;
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_relGastoSaida(g)) return;
@@ -11116,7 +11158,7 @@ function relCalcHistorico(ymAtual, n, cats) {
 
 function relCalcGrupos(yms, cats) {
   const buckets = new Map();
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (yms.indexOf(g.ym) < 0) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_relGastoConta(g)) return;
@@ -11151,7 +11193,7 @@ function relCalcGrupos(yms, cats) {
 function relCalcTopNomes(yms, cats, limit) {
   limit = limit || 10;
   const buckets = new Map();
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (yms.indexOf(g.ym) < 0) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_relGastoConta(g)) return;
@@ -11178,7 +11220,7 @@ function relCalcTopNomes(yms, cats, limit) {
 function relCalcTopIdentificacoes(yms, cats, limit) {
   limit = limit || 10;
   const buckets = new Map();
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (yms.indexOf(g.ym) < 0) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_relGastoConta(g)) return;
@@ -11356,7 +11398,7 @@ function _relApendiceGastos(viewId) {
 
   const periodo = REL_PERIODOS.find(p => p.id === st.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(st.ym || currentYM(), periodo.months);
-  const lista = (state.gastos || []).filter(g =>
+  const lista = gastosAn().filter(g =>
     yms.indexOf(g.ym) >= 0 &&
     cats.indexOf(g.categoria) >= 0 &&
     _relGastoSaida(g)
@@ -11721,7 +11763,7 @@ window.relatorioElegante = {
      entao os dois blocos do relatorio reconciliam por construcao. */
   _coletaEscopo(cats, yms) {
     const inCats = (g) => cats.indexOf(g.categoria) >= 0;
-    const gs = (state.gastos || []).filter(g =>
+    const gs = gastosAn().filter(g =>
       yms.indexOf(g.ym) >= 0 && inCats(g) && _relGastoSaida(g));
     const soma = (arr) => arr.reduce((sum, g) => sum + (Number(g.valor) || 0), 0);
 
@@ -11819,7 +11861,7 @@ window.relatorioElegante = {
     const inCats = (g) => cats.indexOf(g.categoria) >= 0;
     const naPeriodo = (g) => ctx.yms.indexOf(g.ym) >= 0 && inCats(g) && _relGastoSaida(g);
 
-    const gastosPeriodo = (state.gastos || []).filter(naPeriodo);
+    const gastosPeriodo = gastosAn().filter(naPeriodo);
     const soma = (arr) => arr.reduce((s, g) => s + (Number(g.valor) || 0), 0);
 
     const totalSaidas = soma(gastosPeriodo);
@@ -11831,7 +11873,7 @@ window.relatorioElegante = {
     const nHist = (ctx.periodo.months === 1) ? 6 : ctx.periodo.months;
     const ymsHist = relYmsHistorico(ctx.ym, nHist);
     const historico = ymsHist.map(ym => {
-      const gm = (state.gastos || []).filter(g => g.ym === ym && inCats(g) && _relGastoSaida(g));
+      const gm = gastosAn().filter(g => g.ym === ym && inCats(g) && _relGastoSaida(g));
       const cons = soma(gm.filter(g => _relGastoConta(g)));
       const inv  = soma(gm.filter(g => _isInvestRuntime(g)));
       /* Fatia 5f.1: quebra por categoria — alimenta o painel mes a mes.
@@ -12002,7 +12044,7 @@ window.relatorioElegante = {
 
     /* saídas (cash) por membro e por subcategoria — só o que efetivamente saiu */
     const saiu = (g) => (ctx.yms.indexOf(g.ym) >= 0) && (cats.indexOf(g.categoria) >= 0) && _rel2FluxoConta(g);
-    const gastosCaixa = (state.gastos || []).filter(saiu);
+    const gastosCaixa = gastosAn().filter(saiu);
 
     const porMembro = cats.map(ck => {
       const m = (state.members && state.members[ck]) || {};
@@ -12242,7 +12284,7 @@ window.relatorioElegante = {
     const yms = relYmsHistorico(ym, INI_HIST_MESES + 1);
     const porYm = {}; yms.forEach(y => { porYm[y] = 0; });
     let pago = 0, aPagar = 0;
-    (state.gastos || []).forEach(g => {
+    gastosAn().forEach(g => {
       if (!(g.ym in porYm) || !filtro(g)) return;
       const v = Number(g.valor) || 0;
       porYm[g.ym] += v;
@@ -12516,7 +12558,7 @@ window.relatorioElegante = {
     const cats = ['tiago', 'juliana', 'marina', 'heitor', 'casa'];
     const linhas = {};
     cats.forEach(k => { linhas[k] = { key: k, saude: 0, edu: 0, n: 0 }; });
-    (state.gastos || []).forEach(g => {
+    gastosAn().forEach(g => {
       if (!g.ym || g.ym.slice(0, 4) !== ano || g.ym > ymFim) return;
       if (!linhas[g.categoria] || !_relGastoConta(g) || g.pago === false) return;
       const sc = g.subcategoria || '';
@@ -14588,7 +14630,7 @@ function _relSecaoPainelMesAMesHtml(historico, cats) {
    Usa _relGastoConta — o MESMO filtro que alimenta porCat[k].total,
    entao a lista sempre fecha com a altura da coluna. */
 function _relDrillCatMes(catKey, ym) {
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     g.categoria === catKey && g.ym === ym && _relGastoConta(g)
   );
   const m = state.members[catKey] || {};
@@ -14773,7 +14815,7 @@ function _relBindEvents() {
 function _relDrillSubcat(catKey, subc) {
   const periodo = REL_PERIODOS.find(p => p.id === relState.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(relState.ym, periodo.months);
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     g.categoria === catKey && g.subcategoria === subc &&
     yms.indexOf(g.ym) >= 0 && _relGastoConta(g)
   );
@@ -14803,7 +14845,7 @@ function _relDrillSubcat(catKey, subc) {
 function relCalcCompromissos(ym, cats) {
   let fixos = 0, parcelas = 0;
   const fixosGastos = [], parcelasGastos = [];
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_relGastoSaida(g)) return;
@@ -14887,7 +14929,7 @@ function _relDrillInvestTipo(tipo, valor) {
   const periodo = REL_PERIODOS.find(p => p.id === relState.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(relState.ym, periodo.months);
   const cats = relCategoriasIncluidas();
-  const gastos = state.gastos.filter(g => {
+  const gastos = gastosAn().filter(g => {
     if (!_isInvestRuntime(g)) return false;
     if (!_relGastoSaida(g)) return false;
     if (cats.indexOf(g.categoria) < 0) return false;
@@ -14914,7 +14956,7 @@ function _relDrillSubcatConsolidada(subc, soFamilia) {
   const periodo = REL_PERIODOS.find(p => p.id === relState.periodo) || REL_PERIODOS[0];
   const yms = soFamilia ? [relState.ym] : relYmsHistorico(relState.ym, periodo.months);
   const cats = soFamilia ? REL_TIPO_CATS : relCategoriasIncluidas();
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     g.subcategoria === subc &&
     cats.indexOf(g.categoria) >= 0 &&
     yms.indexOf(g.ym) >= 0 && _relGastoConta(g)
@@ -14926,7 +14968,7 @@ function _relDrillGrupo(grupoId) {
   const periodo = REL_PERIODOS.find(p => p.id === relState.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(relState.ym, periodo.months);
   const cats = relCategoriasIncluidas();
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     g.grupoId === grupoId && yms.indexOf(g.ym) >= 0 &&
     cats.indexOf(g.categoria) >= 0 && _relGastoConta(g)
   );
@@ -14943,7 +14985,7 @@ function _relDrillNome(normKey) {
   const periodo = REL_PERIODOS.find(p => p.id === relState.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(relState.ym, periodo.months);
   const cats = relCategoriasIncluidas();
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     normNome(g.nome) === normKey && yms.indexOf(g.ym) >= 0 &&
     cats.indexOf(g.categoria) >= 0 && _relGastoConta(g)
   );
@@ -14955,7 +14997,7 @@ function _relDrillIdf(idfKey) {
   const periodo = REL_PERIODOS.find(p => p.id === relState.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(relState.ym, periodo.months);
   const cats = relCategoriasIncluidas();
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     (g.identificacao || '').toLowerCase() === idfKey &&
     yms.indexOf(g.ym) >= 0 && cats.indexOf(g.categoria) >= 0 && _relGastoConta(g)
   );
@@ -14981,6 +15023,7 @@ function _relDrillListaHtml(gastos) {
     if (g.parcela && g.parcela.total > 1) tags.push('<span class="rdr-tag">' + g.parcela.atual + '/' + g.parcela.total + '</span>');
     if (g.isFixoProjetado || g.isParcelaProjetada) tags.push('<span class="rdr-tag">proj</span>');
     if (g.pago === false && !g.isFixoProjetado && !g.isParcelaProjetada) tags.push('<span class="rdr-tag">a pagar</span>');
+    { const _dv = _divididoChipHtml(g); if (_dv) tags.push(_dv); } /* v0.85.0 */
     const m = state.members[g.categoria];
     const card = g.cardId ? state.cards.find(c => c.id === g.cardId) : null;
     const dataStr = g.data ? g.data.split('-').reverse().slice(0, 2).join('/') : '';
@@ -14995,6 +15038,7 @@ function _relDrillListaHtml(gastos) {
             ${m ? ' · ' + escapeHtml(m.nome) : ''}
             ${g.subcategoria ? ' · ' + escapeHtml(g.subcategoria) : ''}
           </div>
+          ${_divididoDetHtml(g)}
         </div>
         <div class="rdr-val ${g.pago === false ? 'previsto' : ''}">${_relFmtBR(v)}</div>
       </div>
@@ -15097,7 +15141,7 @@ function rel2CalcEntradas(ym) {
 
 function rel2CalcSaidas(ym, cats) {
   let total = 0;
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (_isInvestRuntime(g)) return;
@@ -15109,7 +15153,7 @@ function rel2CalcSaidas(ym, cats) {
 
 function rel2CalcInvestimentos(ym, cats) {
   let total = 0;
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_isInvestRuntime(g)) return;
@@ -15156,7 +15200,7 @@ function rel2CalcEntradasPorFonte(yms) {
 function rel2CalcSaidasPorCategoria(yms, cats) {
   const buckets = {};
   cats.forEach(k => { buckets[k] = { catKey: k, total: 0, count: 0 }; });
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (yms.indexOf(g.ym) < 0) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (_isInvestRuntime(g)) return;
@@ -15171,7 +15215,7 @@ function rel2CalcSaidasPorCategoria(yms, cats) {
 /* Lente 3: Investimentos por tipo (v0.21.0: hierárquico identificação > grupo > subcat) */
 function rel2CalcInvestPorSubcat(yms, cats) {
   const buckets = new Map();
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (yms.indexOf(g.ym) < 0) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (!_isInvestRuntime(g)) return;
@@ -15362,7 +15406,7 @@ function rel2CalcEntradasPorFonteMes(ym) {
 function rel2CalcSaidasPorCategoriaMes(ym, cats) {
   const buckets = {};
   cats.forEach(k => { buckets[k] = { catKey: k, total: 0 }; });
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.ym !== ym) return;
     if (cats.indexOf(g.categoria) < 0) return;
     if (_isInvestRuntime(g)) return;
@@ -15723,7 +15767,7 @@ function _rel2DrillFonte(fonteId) {
 function _rel2DrillSaidaCat(catKey) {
   const periodo = REL_PERIODOS.find(p => p.id === rel2State.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(rel2State.ym, periodo.months);
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     g.categoria === catKey && !_isInvestRuntime(g) &&
     yms.indexOf(g.ym) >= 0 && _rel2FluxoConta(g)
   );
@@ -15735,7 +15779,7 @@ function _rel2DrillInvestTipo(tipo, valor) {
   const periodo = REL_PERIODOS.find(p => p.id === rel2State.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(rel2State.ym, periodo.months);
   const cats = rel2CategoriasSaidas();
-  const gastos = state.gastos.filter(g => {
+  const gastos = gastosAn().filter(g => {
     if (!_isInvestRuntime(g)) return false;
     if (cats.indexOf(g.categoria) < 0) return false;
     if (yms.indexOf(g.ym) < 0) return false;
@@ -15821,6 +15865,7 @@ function _rel2DrillGastosHtml(gastos) {
     if (g.isFixo) tags.push('<span class="rdr-tag"><span class="mico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/></svg></span> fixo</span>');
     if (g.parcela && g.parcela.total > 1) tags.push('<span class="rdr-tag">' + g.parcela.atual + '/' + g.parcela.total + '</span>');
     if (_isInvestRuntime(g)) tags.push('<span class="rdr-tag">📈 invest</span>');
+    { const _dv = _divididoChipHtml(g); if (_dv) tags.push(_dv); } /* v0.85.0 */
     const m = state.members[g.categoria];
     const conta = g.contaId ? state.contas.find(c => c.id === g.contaId) : null;
     const dataStr = g.data ? g.data.split('-').reverse().slice(0, 2).join('/') : '';
@@ -15834,6 +15879,7 @@ function _rel2DrillGastosHtml(gastos) {
             ${conta ? ' · ' + escapeHtml(conta.nome) : ''}
             ${m ? ' · ' + escapeHtml(m.nome) : ''}
           </div>
+          ${_divididoDetHtml(g)}
         </div>
         <div class="rdr-val">${_relFmtBR(v)}</div>
       </div>
@@ -16227,7 +16273,7 @@ function _rel3SecaoSmallMultiplesSubcatsHtml(ym, periodo) {
     /* Série histórica daquela subcat no Tiago */
     const serie = yms.map(y => {
       let tot = 0;
-      state.gastos.forEach(g => {
+      gastosAn().forEach(g => {
         if (g.categoria !== 'tiago') return;
         if (g.ym !== y) return;
         if (g.subcategoria !== sc.nome) return;
@@ -16358,7 +16404,7 @@ function _rel3BindEvents() {
 function _rel3DrillSubcat(subc) {
   const periodo = REL_PERIODOS.find(p => p.id === rel3State.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(rel3State.ym, periodo.months);
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     g.categoria === 'tiago' && g.subcategoria === subc &&
     yms.indexOf(g.ym) >= 0 && _relGastoConta(g)
   );
@@ -16370,7 +16416,7 @@ function _rel3DrillSubcat(subc) {
 function _rel3DrillInvestTipo(tipo, valor) {
   const periodo = REL_PERIODOS.find(p => p.id === rel3State.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(rel3State.ym, periodo.months);
-  const gastos = state.gastos.filter(g => {
+  const gastos = gastosAn().filter(g => {
     if (g.categoria !== 'tiago') return false;
     if (!_isInvestRuntime(g)) return false;
     if (!_relGastoSaida(g)) return false;
@@ -16394,7 +16440,7 @@ function _rel3DrillInvestSubcat(subc) {
 function _rel3DrillGrupo(grupoId) {
   const periodo = REL_PERIODOS.find(p => p.id === rel3State.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(rel3State.ym, periodo.months);
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     g.grupoId === grupoId && g.categoria === 'tiago' &&
     yms.indexOf(g.ym) >= 0 && _relGastoConta(g)
   );
@@ -16407,7 +16453,7 @@ function _rel3DrillGrupo(grupoId) {
 function _rel3DrillNome(normKey) {
   const periodo = REL_PERIODOS.find(p => p.id === rel3State.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(rel3State.ym, periodo.months);
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     normNome(g.nome) === normKey && g.categoria === 'tiago' &&
     yms.indexOf(g.ym) >= 0 && _relGastoConta(g)
   );
@@ -16418,7 +16464,7 @@ function _rel3DrillNome(normKey) {
 function _rel3DrillIdf(idfKey) {
   const periodo = REL_PERIODOS.find(p => p.id === rel3State.periodo) || REL_PERIODOS[0];
   const yms = relYmsHistorico(rel3State.ym, periodo.months);
-  const gastos = state.gastos.filter(g =>
+  const gastos = gastosAn().filter(g =>
     (g.identificacao || '').toLowerCase() === idfKey && g.categoria === 'tiago' &&
     yms.indexOf(g.ym) >= 0 && _relGastoConta(g)
   );
@@ -16656,7 +16702,7 @@ function _fmtDataLongo(iso) {
 }
 
 function _rel4GetGastos(ym, escopo) {
-  const todos = state.gastos || [];
+  const todos = gastosAn();
   const cats = (escopo === 'familia')
     ? ['casa', 'marina', 'heitor', 'juliana', 'tiago']
     : [escopo];
@@ -16747,6 +16793,7 @@ function _rel4RenderRow(g) {
   if (g.observacao && /a classificar/i.test(g.subcategoria || '')) {
     badges.push('<span class="rel-det-badge rel-det-bdg-pend">❓ a classificar</span>');
   }
+  { const _dv = _divididoChipHtml(g); if (_dv) badges.push(_dv); } /* v0.85.0 */
 
   return `
     <div class="rel-det-row" data-rel-det-gid="${g.id}">
@@ -16758,6 +16805,7 @@ function _rel4RenderRow(g) {
           ${metodo ? `<span class="rel-det-meta-item">${metodo}</span>` : ''}
           ${badges.join(' ')}
         </div>
+        ${_divididoDetHtml(g)}
       </div>
       <div class="rel-det-row-valor">${_relFmtBR(valor)}</div>
     </div>
@@ -16897,9 +16945,9 @@ function _extratoChipsHtml() {
 function _extratoGastosDoMes() {
   const { escopo, ym } = extratoSheetState;
   const cats = _extratoCats(escopo);
-  return (state.gastos || []).filter(g =>
+  return _colapsarPartes(gastosAn().filter(g =>
     g.ym === ym && cats.indexOf(g.categoria) >= 0 && !g.isAjuste
-  );
+  )); /* v0.85.0 */
 }
 
 /* Busca livre: casa contra nome, subcategoria, dono e valor (vírgula ou ponto).
@@ -17003,6 +17051,276 @@ function isInvest(catKey, subc) {
    bate com modalidade ativa). Usado nos filtros dos relatórios pra corrigir
    retroativamente gastos antigos que ficaram com g.isInvest=false porque a
    modalidade só existia em state.investMods (não em state.subcatsInvestimento). */
+/* =========================================================================
+   v0.85.0 — LANÇAMENTO DIVIDIDO
+   Um gasto continua sendo UM lançamento (valor total = o que saiu da conta
+   ou da fatura, e é só isso que conciliação, extrato, saldo e fatura veem).
+   Dentro dele, `g.partes` guarda os pedaços com classificação própria:
+     [{ id, valor, categoria, subcategoria, nome }]
+   O RESTANTE (total − partes) fica na classificação do próprio gasto
+   (g.categoria / g.subcategoria / g.grupoId) e não é gravado: é calculado.
+   Toda conta por pessoa / tipo de gasto lê gastosAn(), que abre cada gasto
+   dividido nos seus pedaços. Gasto sem partes passa intacto (mesmo objeto).
+   Se as partes somarem mais que o total (ex.: o total foi corrigido depois),
+   a divisão é ignorada nas contas — o total nunca diverge.
+   ========================================================================= */
+function _r2(v) { return Math.round((Number(v) || 0) * 100) / 100; }
+function _temPartes(g) { return !!(g && Array.isArray(g.partes) && g.partes.length); }
+/* pedaços de um gasto: restante primeiro (se houver), depois as partes. null = não dividido */
+function partesDoGasto(g) {
+  if (!_temPartes(g)) return null;
+  const extras = g.partes.filter(p => p && _r2(p.valor) > 0 && p.categoria);
+  if (!extras.length) return null;
+  const soma = _r2(extras.reduce((s, p) => s + _r2(p.valor), 0));
+  const resto = _r2((Number(g.valor) || 0) - soma);
+  if (resto < -0.004) return null;
+  const out = [];
+  if (resto > 0.004) out.push({ resto: true, categoria: g.categoria, subcategoria: g.subcategoria, grupoId: g.grupoId || null, valor: resto, nome: g.nome || '' });
+  extras.forEach(p => out.push({ resto: false, id: p.id, categoria: p.categoria, subcategoria: p.subcategoria || 'Outros', grupoId: null, valor: _r2(p.valor), nome: p.nome || '' }));
+  return out;
+}
+function _expandirGasto(g) {
+  const ps = partesDoGasto(g);
+  if (!ps) return [g];
+  return ps.map((p, i) => {
+    const o = Object.assign({}, g, {
+      categoria: p.categoria, subcategoria: p.subcategoria, grupoId: p.grupoId,
+      valor: p.valor, _parteDe: g.id, _parteIdx: i, _valorTotal: Number(g.valor) || 0
+    });
+    delete o.partes;
+    if (!p.resto) {
+      o.isInvest = undefined; /* a parte decide pelo próprio tipo de gasto */
+      if (p.nome) o.nome = p.nome;
+      o.identificacao = null;
+      o.categoriaPendente = false;
+    }
+    return o;
+  });
+}
+/* lista analítica: gastos com os divididos abertos em pedaços */
+function gastosAn() {
+  const arr = (state && state.gastos) || [];
+  let tem = false;
+  for (let i = 0; i < arr.length; i++) { if (_temPartes(arr[i])) { tem = true; break; } }
+  if (!tem) return arr;
+  const out = [];
+  for (let i = 0; i < arr.length; i++) {
+    const g = arr[i];
+    if (_temPartes(g)) { const ex = _expandirGasto(g); for (let k = 0; k < ex.length; k++) out.push(ex[k]); }
+    else out.push(g);
+  }
+  return out;
+}
+/* lista de conferência (extrato): se todos os pedaços de um gasto estão no
+   recorte, volta a ser uma linha só com o total; senão ficam só os pedaços do recorte */
+function _colapsarPartes(lista) {
+  const grupos = new Map();
+  lista.forEach(g => { if (g._parteDe) { if (!grupos.has(g._parteDe)) grupos.set(g._parteDe, []); grupos.get(g._parteDe).push(g); } });
+  if (!grupos.size) return lista;
+  const feitos = new Set();
+  const out = [];
+  lista.forEach(g => {
+    if (!g._parteDe) { out.push(g); return; }
+    if (feitos.has(g._parteDe)) return;
+    feitos.add(g._parteDe);
+    const pai = (state.gastos || []).find(x => x.id === g._parteDe);
+    const ps = pai && partesDoGasto(pai);
+    const doGrupo = grupos.get(g._parteDe);
+    if (pai && ps && doGrupo.length === ps.length) out.push(pai);
+    else doGrupo.forEach(x => out.push(x));
+  });
+  return out;
+}
+/* limpa e valida as partes contra o total. Retorna array (pode ser vazio) ou null se inválido */
+function _partesLimpas(partes, total) {
+  if (!Array.isArray(partes)) return [];
+  const ok = partes.filter(p => p && _r2(p.valor) > 0 && p.categoria).map(p => ({
+    id: p.id || uid(), valor: _r2(p.valor), categoria: p.categoria,
+    subcategoria: p.subcategoria || 'Outros', nome: (p.nome || '').trim()
+  }));
+  const soma = _r2(ok.reduce((s, p) => s + p.valor, 0));
+  if (soma - _r2(total) > 0.004) return null;
+  return ok;
+}
+/* grava (ou remove) as partes num gasto */
+function _aplicarPartes(g, partes) {
+  if (partes && partes.length) g.partes = partes.map(p => Object.assign({}, p));
+  else delete g.partes;
+}
+
+/* ----- exibição: chip "dividido" + detalhe que abre na própria linha ----- */
+function _divididoInfo(g) {
+  if (!g) return null;
+  const pai = g._parteDe ? (state.gastos || []).find(x => x.id === g._parteDe) : g;
+  const ps = pai && partesDoGasto(pai);
+  return ps ? { pai, ps } : null;
+}
+function _divididoChipHtml(g) {
+  const inf = _divididoInfo(g);
+  if (!inf) return '';
+  return `<button type="button" class="dv-chip" data-dv-ver="${inf.pai.id}" aria-label="Ver a divisão do gasto"><span class="mico"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="M12 10l-6 5v6"/><path d="M12 10l6 5v6"/></svg></span>dividido · ${inf.ps.length}</button>`;
+}
+function _divididoDetHtml(g) {
+  const inf = _divididoInfo(g);
+  if (!inf) return '';
+  const linhas = inf.ps.map((p, i) => {
+    const m = state.members[p.categoria] || {};
+    const atual = g._parteDe && g._parteIdx === i;
+    return `<div class="dv-det-row${atual ? ' atual' : ''}"><i style="background:${m.cor || '#9eabc0'}"></i><span class="dv-det-n">${escapeHtml(m.nome || p.categoria)} › ${escapeHtml(p.subcategoria || '')}${p.nome && !p.resto ? ' · ' + escapeHtml(p.nome) : ''}${p.resto ? ' <em>restante</em>' : ''}</span><b>${fmtBRL(p.valor)}</b></div>`;
+  }).join('');
+  return `<div class="dv-det" hidden>${linhas}<div class="dv-det-tot"><span>total no extrato · ${escapeHtml(inf.pai.nome || '')}</span><b>${fmtBRL(inf.pai.valor)}</b></div></div>`;
+}
+/* resumo curto das partes (linha da fila do extrato / revisão da fatura) */
+function _partesResumoHtml(partes, total, principal) {
+  const ok = (partes || []).filter(p => p && _r2(p.valor) > 0);
+  if (!ok.length) return '';
+  const soma = _r2(ok.reduce((s, p) => s + _r2(p.valor), 0));
+  const resto = _r2((Number(total) || 0) - soma);
+  const nm = k => escapeHtml(((state.members[k] || {}).nome) || _capitalizar(k || ''));
+  const itens = ok.map(p => `${nm(p.categoria)} › ${escapeHtml(p.subcategoria || '')}${p.nome ? ' (' + escapeHtml(p.nome) + ')' : ''} ${fmtBRL(p.valor)}`);
+  if (resto > 0.004 && principal) itens.push(`restante ${nm(principal.categoria)} › ${escapeHtml(principal.subcategoria || '')} ${fmtBRL(resto)}`);
+  return `<div class="dv-resumo"><span class="mico"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="M12 10l-6 5v6"/><path d="M12 10l6 5v6"/></svg></span>${itens.join(' · ')}</div>`;
+}
+/* toque no chip "dividido": abre/fecha o detalhe na linha, sem abrir o gasto */
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest && e.target.closest('[data-dv-ver]');
+  if (!b) return;
+  e.stopPropagation(); e.preventDefault();
+  const row = b.closest('.gasto-row, .rel-drill-row, .statement-row, .rel-det-row') || b.parentElement;
+  const det = row && row.querySelector('.dv-det');
+  if (det) { det.hidden = !det.hidden; b.classList.toggle('on', !det.hidden); }
+}, true);
+
+/* ----- caixa "Dividir gasto" (formulário, fila do extrato e revisão da fatura) -----
+   opts: { total, titulo, principal: () => ({categoria, subcategoria}), partes }
+   Resolve com o array de partes (vazio = sem divisão) ou null se cancelou. */
+function abrirDivisaoGasto(opts) {
+  opts = opts || {};
+  return new Promise(resolve => {
+    const total = _r2(opts.total);
+    const princ = () => { try { return (typeof opts.principal === 'function' ? opts.principal() : opts.principal) || {}; } catch (e) { return {}; } };
+    const tinha = Array.isArray(opts.partes) && opts.partes.length > 0;
+    const pessoas = ['casa', 'marina', 'heitor', 'juliana', 'tiago'];
+    const nova = () => ({ id: uid(), valor: 0, categoria: princ().categoria === 'tiago' ? 'casa' : 'tiago', subcategoria: '', nome: '', criandoSub: false });
+    let partes = tinha ? opts.partes.map(p => ({ id: p.id || uid(), valor: _r2(p.valor), categoria: p.categoria, subcategoria: p.subcategoria || '', nome: p.nome || '', criandoSub: false })) : [nova()];
+
+    const ov = document.createElement('div');
+    ov.className = 'rex-picker-overlay dv-overlay';
+    const fmtIn = v => v > 0 ? v.toFixed(2).replace('.', ',') : '';
+    const somaPartes = () => _r2(partes.reduce((s, p) => s + _r2(p.valor), 0));
+
+    const restoHtml = () => {
+      const pr = princ();
+      const m = state.members[pr.categoria] || {};
+      const resto = _r2(total - somaPartes());
+      const neg = resto < -0.004;
+      return `<div class="dv-resto${neg ? ' neg' : ''}">
+        <div><div class="dv-resto-l">${neg ? 'as partes passam do total' : 'restante · fica na classificação do gasto'}</div>
+        <div class="dv-resto-c">${neg ? 'diminua algum valor' : `<i style="background:${m.cor || '#9eabc0'}"></i>${escapeHtml(m.nome || _capitalizar(pr.categoria || ''))} › ${escapeHtml(pr.subcategoria || 'a escolher')}`}</div></div>
+        <b>${neg ? '− ' + fmtBRL(-resto) : fmtBRL(resto)}</b></div>`;
+    };
+
+    const parteHtml = (p, i) => {
+      const subs = p.categoria ? getSubcatsFor(p.categoria) : [];
+      return `<div class="dv-parte" data-dv-i="${i}">
+        <div class="dv-parte-top">
+          <span class="dv-parte-n">parte ${i + 1}</span>
+          <div class="money-input-wrap dv-valor"><span class="mi-currency">R$</span><input type="text" inputmode="decimal" placeholder="0,00" data-dv-valor="${i}" value="${fmtIn(p.valor)}" autocomplete="off"></div>
+          <button type="button" class="dv-rm" data-dv-rm="${i}" aria-label="Remover parte">×</button>
+        </div>
+        <div class="rex-picker-chips">${pessoas.map(k => {
+          const m = state.members[k] || {};
+          return `<button type="button" class="chip rex-pick-cat ${k === p.categoria ? 'selected' : ''}" data-dv-cat="${i}" data-k="${k}" style="--chip-color:${m.cor || 'var(--ink-mute)'};${k === p.categoria ? `background:${m.cor};border-color:${m.cor};color:#fff;` : ''}">${memberIconeHtml(m)} ${escapeHtml(m.nome || k)}</button>`;
+        }).join('')}</div>
+        ${p.criandoSub ? `<div class="dv-subnova"><input type="text" class="rex-pick-nome" data-dv-subnova="${i}" placeholder="nome da nova subcategoria" autocomplete="off" autocapitalize="words"><button type="button" class="btn btn-secondary" data-dv-subcancel="${i}">cancelar</button><button type="button" class="btn btn-primary" data-dv-subok="${i}">criar</button></div>`
+          : `<select class="rex-pick-sub-select" data-dv-sub="${i}">
+          <option value="" ${p.subcategoria ? '' : 'selected'} disabled>tipo de gasto…</option>
+          ${subs.map(s => `<option value="${escapeHtml(s)}" ${s === p.subcategoria ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+          ${p.subcategoria && subs.indexOf(p.subcategoria) < 0 ? `<option value="${escapeHtml(p.subcategoria)}" selected>${escapeHtml(p.subcategoria)}</option>` : ''}
+          <option value="__nova__">+ nova subcategoria…</option></select>`}
+        <input type="text" class="rex-pick-nome dv-nome" data-dv-nome="${i}" value="${escapeHtml(p.nome)}" placeholder="o que é (opcional) — ex.: whey, ração" maxlength="40" autocomplete="off" autocapitalize="sentences">
+      </div>`;
+    };
+
+    const render = () => {
+      ov.innerHTML = `<div class="rex-picker-modal dv-modal">
+        <div class="rex-picker-header">
+          <div class="rex-picker-titulo">Dividir gasto</div>
+          <div class="rex-picker-sub">${escapeHtml(opts.titulo || '')} · <b>${fmtBRL(total)}</b></div>
+          <div class="rex-pick-hint">o lançamento continua um só, com o valor total do extrato — as partes só mudam onde cada pedaço é contado</div>
+        </div>
+        <div id="rexPickerContent"><div class="rex-picker">
+          ${partes.map(parteHtml).join('')}
+          <button type="button" class="dv-add" data-dv-add>+ adicionar outra parte</button>
+          <div id="dvResto">${restoHtml()}</div>
+        </div></div>
+        <div class="rex-picker-footer">
+          ${tinha ? '<button class="btn btn-secondary dv-desfazer" data-dv-desfazer>desfazer divisão</button>' : ''}
+          <button class="btn btn-secondary" data-dv-cancel>cancelar</button>
+          <button class="btn btn-primary" data-dv-ok>salvar divisão</button>
+        </div></div>`;
+      bind();
+    };
+    const fechar = (r) => { ov.remove(); resolve(r); };
+    const bind = () => {
+      ov.querySelectorAll('[data-dv-valor]').forEach(inp => {
+        inp.oninput = () => { partes[+inp.dataset.dvValor].valor = _r2(parseValor(inp.value)); ov.querySelector('#dvResto').innerHTML = restoHtml(); };
+      });
+      ov.querySelectorAll('[data-dv-nome]').forEach(inp => { inp.oninput = () => { partes[+inp.dataset.dvNome].nome = inp.value; }; });
+      ov.querySelectorAll('[data-dv-cat]').forEach(b => {
+        b.onclick = () => {
+          const p = partes[+b.dataset.dvCat];
+          p.categoria = b.dataset.k;
+          if (p.subcategoria && getSubcatsFor(p.categoria).indexOf(p.subcategoria) < 0) p.subcategoria = '';
+          render();
+        };
+      });
+      ov.querySelectorAll('[data-dv-sub]').forEach(s => {
+        s.onchange = () => {
+          const p = partes[+s.dataset.dvSub];
+          if (s.value === '__nova__') { p.criandoSub = true; render(); const i = ov.querySelector('[data-dv-subnova]'); if (i) setTimeout(() => i.focus(), 60); return; }
+          p.subcategoria = s.value;
+        };
+      });
+      ov.querySelectorAll('[data-dv-subcancel]').forEach(b => { b.onclick = () => { partes[+b.dataset.dvSubcancel].criandoSub = false; render(); }; });
+      ov.querySelectorAll('[data-dv-subok]').forEach(b => {
+        b.onclick = () => {
+          const i = +b.dataset.dvSubok, p = partes[i];
+          const inp = ov.querySelector(`[data-dv-subnova="${i}"]`);
+          const t = (inp ? inp.value : '').trim();
+          if (!t) { if (inp) inp.style.borderColor = 'var(--flow-out)'; return; }
+          const ja = getSubcatsFor(p.categoria).find(s => s.toLowerCase() === t.toLowerCase());
+          if (!ja) {
+            if (!state.subcatsExclusivas) state.subcatsExclusivas = {};
+            state.subcatsExclusivas[p.categoria] = [...(state.subcatsExclusivas[p.categoria] || []), t];
+            saveState(state);
+            toast('Subcategoria criada', 'success');
+          }
+          p.subcategoria = ja || t; p.criandoSub = false; render();
+        };
+      });
+      ov.querySelectorAll('[data-dv-rm]').forEach(b => {
+        b.onclick = () => { partes.splice(+b.dataset.dvRm, 1); if (!partes.length) partes.push(nova()); render(); };
+      });
+      ov.querySelector('[data-dv-add]').onclick = () => { partes.push(nova()); render(); const ins = ov.querySelectorAll('[data-dv-valor]'); if (ins.length) setTimeout(() => ins[ins.length - 1].focus(), 60); };
+      ov.querySelector('[data-dv-cancel]').onclick = () => fechar(null);
+      const bd = ov.querySelector('[data-dv-desfazer]');
+      if (bd) bd.onclick = () => fechar([]);
+      ov.querySelector('[data-dv-ok]').onclick = () => {
+        const usadas = partes.filter(p => _r2(p.valor) > 0);
+        if (usadas.some(p => !p.subcategoria)) { toast('Escolha o tipo de gasto de cada parte', 'error'); return; }
+        const limpas = _partesLimpas(usadas, total);
+        if (limpas === null) { toast('As partes passam do total do gasto', 'error'); return; }
+        if (!limpas.length && !tinha) { toast('Informe o valor da parte', 'error'); return; }
+        fechar(limpas);
+      };
+    };
+    document.body.appendChild(ov);
+    render();
+    setTimeout(() => { const i = ov.querySelector('[data-dv-valor]'); if (i && !tinha) i.focus(); }, 120);
+  });
+}
+
 function _isInvestRuntime(g) {
   if (!g) return false;
   if (g.isInvest === true) return true;
@@ -17021,7 +17339,7 @@ function _isInvestRuntime(g) {
 function totaisCategoriaMes(catKey, ym) {
   let pago = 0, previsto = 0, invest = 0;
   const pendentes = [];
-  state.gastos.forEach(g => {
+  gastosAn().forEach(g => {
     if (g.categoria !== catKey || g.ym !== ym) return;
     if (g.isAjuste) return;
     const v = Number(g.valor) || 0;
@@ -17235,7 +17553,8 @@ function materializarParcelasFaltantes(gastoAncora) {
       parcelaChave: chave,
       isParcelaProjetada: true,
       pago: false,
-      dataPagamento: null
+      dataPagamento: null,
+      ...(_temPartes(gastoAncora) ? { partes: gastoAncora.partes.map(p => Object.assign({}, p, { id: uid() })) } : {}) /* v0.85.0 */
     });
     added++;
   }
@@ -17280,6 +17599,7 @@ function reconciliarOuCriarGasto(novoGasto) {
     proj.dataPagamento = novoGasto.dataPagamento || novoGasto.data;
     proj.isParcelaProjetada = false;
     proj.categoriaPendente = novoGasto.categoriaPendente || false;
+    if (_temPartes(novoGasto)) proj.partes = novoGasto.partes; /* v0.85.0 */
     return { acao: 'reconciliado', id: proj.id };
   }
   state.gastos.push(novoGasto);
@@ -17533,7 +17853,7 @@ function renderFamiliaContent() {
   const totaisMes = totaisCategoriaMes(cat, famCurrentYM);
 
   /* Filtra gastos da categoria + mês — exclui ajustes técnicos */
-  const gastosCat = state.gastos
+  const gastosCat = gastosAn()
     .filter(g => g.categoria === cat && g.ym === famCurrentYM && !g.isAjuste)
     .filter(g => {
       if (famFilter === 'fixos')     return g.isFixo === true;
@@ -17610,10 +17930,10 @@ function renderFamiliaContent() {
   `;
 
   /* Filtros — Fatia 3 adiciona ⏳ a pagar e ✓ pagos */
-  const totalFixos = state.gastos.filter(g => g.categoria === cat && g.ym === famCurrentYM && g.isFixo && !g.isAjuste).length;
-  const totalVar = state.gastos.filter(g => g.categoria === cat && g.ym === famCurrentYM && !g.isFixo && !g.isAjuste).length;
+  const totalFixos = gastosAn().filter(g => g.categoria === cat && g.ym === famCurrentYM && g.isFixo && !g.isAjuste).length;
+  const totalVar = gastosAn().filter(g => g.categoria === cat && g.ym === famCurrentYM && !g.isFixo && !g.isAjuste).length;
   const totalPend = totaisMes.pendentes.length;
-  const totalPagos = state.gastos.filter(g => g.categoria === cat && g.ym === famCurrentYM && g.pago !== false && !g.isAjuste).length;
+  const totalPagos = gastosAn().filter(g => g.categoria === cat && g.ym === famCurrentYM && g.pago !== false && !g.isAjuste).length;
   const filtersHtml = `
     <div class="filter-row">
       <button class="filter ${famFilter === 'todos' ? 'active' : ''}" data-f="todos">todos · ${totalFixos + totalVar}</button>
@@ -17905,6 +18225,7 @@ function renderGastoRow(g) {
     flags.push(`<span class="gr-flag parcela">${g.parcela.atual}/${g.parcela.total}</span>`);
   }
   if (_isInvestRuntime(g)) flags.push('<span class="gr-flag invest">📈 invest</span>');
+  { const _dv = _divididoChipHtml(g); if (_dv) flags.push(_dv); } /* v0.85.0 */
   /* Grupo (se houver) — fica em destaque suave */
   if (g.grupoId) {
     const grp = getGrupoById(g.categoria, g.grupoId);
@@ -17912,7 +18233,7 @@ function renderGastoRow(g) {
   }
 
   return `
-    <div class="gasto-row ${g.pago === false ? 'is-pendente' : ''}" data-edit-gasto="${g.id}">
+    <div class="gasto-row ${g.pago === false ? 'is-pendente' : ''}${_divididoInfo(g) ? ' tem-dv' : ''}" data-edit-gasto="${g.id}">
       <div class="gr-date">
         <span class="gd-day">${dd}</span>
         <span class="gd-mon">${MESES_PT_ABBR[Number(mm) - 1]}</span>
@@ -17923,6 +18244,7 @@ function renderGastoRow(g) {
         ${flags.length > 0 ? `<div class="gr-flags">${flags.join('')}</div>` : ''}
       </div>
       <div class="gr-value ${_isInvestRuntime(g) ? "invest" : ""}">${fmtBRL(g.valor)}</div>
+      ${_divididoDetHtml(g)}
     </div>
   `;
 }
@@ -18007,6 +18329,7 @@ function openGastoForm(id, defaultCategoria, opts) {
           <span class="mi-currency">R$</span>
           <input type="text" inputmode="decimal" id="g_valor" placeholder="0,00" value="${(editing || valorJaPreenchido) ? Number(g.valor).toFixed(2).replace('.', ',') : ''}" autocomplete="off">
         </div>
+        <div class="dv-form-box" id="g_dvBox"></div>
       </div>
 
       <div>
@@ -18168,6 +18491,30 @@ function openGastoForm(id, defaultCategoria, opts) {
   let state_pagamento = g.pagamento || 'manual';
   let state_cardId = g.cardId || null;
   let state_contaId = g.contaId || (getContaPrincipal()?.id || '');
+  /* v0.85.0: divisão do gasto (partes com classificação própria, total intacto) */
+  let state_partes = (editing && Array.isArray(editing.partes)) ? editing.partes.map(p => Object.assign({}, p)) : [];
+  function renderDvBox() {
+    const box = document.getElementById('g_dvBox');
+    if (!box) return;
+    const tot = parseValor(document.getElementById('g_valor').value);
+    const tem = state_partes.length > 0;
+    box.innerHTML = `<button type="button" class="dv-form-btn" id="g_dividir"><span class="mico"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="M12 10l-6 5v6"/><path d="M12 10l6 5v6"/></svg></span>${tem ? 'editar divisão' : 'dividir'}</button>`
+      + (tem ? _partesResumoHtml(state_partes, tot, { categoria: state_categoria, subcategoria: state_subcategoria }) : '<span class="muted" style="font-size:11.5px;">separar parte do valor para outra pessoa ou outro tipo de gasto</span>');
+    document.getElementById('g_dividir').onclick = async () => {
+      const total = parseValor(document.getElementById('g_valor').value);
+      if (!total || total <= 0) { toast('Informe o valor total primeiro', 'error'); return; }
+      const r = await abrirDivisaoGasto({
+        total, titulo: (document.getElementById('g_nome').value || '').trim() || state_subcategoria || 'gasto',
+        principal: () => ({ categoria: state_categoria, subcategoria: state_subcategoria }),
+        partes: state_partes
+      });
+      if (r === null) return;
+      state_partes = r;
+      renderDvBox();
+    };
+  }
+  renderDvBox();
+  document.getElementById('g_valor').addEventListener('input', renderDvBox);
 
   /* Auto-foco no valor (só ao criar e se não veio pré-preenchido pelo quick-launch) */
   if (!editing && !valorJaPreenchido) {
@@ -18449,6 +18796,9 @@ function openGastoForm(id, defaultCategoria, opts) {
 
     const investFlag = isInvest(state_categoria, state_subcategoria);
     const contaIdFinal = (state_pagamento === 'cartao') ? null : state_contaId;
+    /* v0.85.0: as partes não podem passar do total */
+    const partesOk = _partesLimpas(state_partes, valor);
+    if (partesOk === null) { toast('As partes da divisão passam do total — ajuste a divisão', 'error'); return; }
 
     if (editing) {
       /* Editar lançamento existente. Se for um CLONE de fixo replicado e o usuário
@@ -18493,6 +18843,21 @@ function openGastoForm(id, defaultCategoria, opts) {
         isInvest: investFlag,
         categoriaPendente: false  /* edição manual sempre marca como identificado */
       });
+      /* v0.85.0: divisão — e, se for parcela, oferece levar às próximas parcelas projetadas */
+      const _partesAntes = JSON.stringify(editing.partes || []);
+      _aplicarPartes(editing, partesOk);
+      if (editing.parcelaChave && JSON.stringify(editing.partes || []) !== _partesAntes) {
+        const irmas = state.gastos.filter(x => x.id !== editing.id && x.parcelaChave === editing.parcelaChave
+          && x.isParcelaProjetada && x.ym > editing.ym && Math.abs((Number(x.valor) || 0) - valor) < 0.005);
+        if (irmas.length) {
+          const ok = await askConfirm({
+            title: 'Aplicar às próximas parcelas?',
+            message: `Há ${irmas.length} parcela${irmas.length !== 1 ? 's' : ''} desta compra ainda por vir. Dividir ${irmas.length !== 1 ? 'todas' : 'ela'} do mesmo jeito?`,
+            confirmLabel: 'Aplicar', cancelLabel: 'Só esta'
+          });
+          if (ok) irmas.forEach(x => _aplicarPartes(x, partesOk));
+        }
+      }
       /* Re-aprende alias para gastos de cartão que guardam a descrição bruta original.
          Permite que correções manuais (ex: adicionar grupo Padaria a PD PAES E DELICIAS)
          se propaguem para importações futuras automaticamente. */
@@ -18579,7 +18944,8 @@ function openGastoForm(id, defaultCategoria, opts) {
           isInvest: investFlag,
           observacao: obs,
           pago: true,
-          dataPagamento: data
+          dataPagamento: data,
+          ...(partesOk.length ? { partes: partesOk } : {}) /* v0.85.0 */
         });
       } else {
         /* Lançamento avulso */
@@ -18600,7 +18966,8 @@ function openGastoForm(id, defaultCategoria, opts) {
           isInvest: investFlag,
           observacao: obs,
           pago: true,
-          dataPagamento: data
+          dataPagamento: data,
+          ...(partesOk.length ? { partes: partesOk } : {}) /* v0.85.0 */
         });
       }
       saveState(state);
@@ -19588,7 +19955,7 @@ function renderTiagoView() {
   const totaisMesTiago = totaisCategoriaMes('tiago', tiagoCurrentYM);
 
   /* Filtra gastos do Tiago do mês — exclui ajustes (que afetam só saldo bancário) */
-  const gastosTiago = state.gastos
+  const gastosTiago = gastosAn()
     .filter(g => g.categoria === 'tiago' && g.ym === tiagoCurrentYM && !g.isAjuste)
     .filter(g => {
       if (tiagoFilter === 'fixos')     return g.isFixo === true;
@@ -19677,10 +20044,10 @@ function renderTiagoView() {
   `;
 
   /* Filtros — Fatia 3 adiciona ⏳ a pagar e ✓ pagos */
-  const totalFixos = state.gastos.filter(g => g.categoria === 'tiago' && g.ym === tiagoCurrentYM && g.isFixo && !g.isAjuste).length;
-  const totalVar = state.gastos.filter(g => g.categoria === 'tiago' && g.ym === tiagoCurrentYM && !g.isFixo && !g.isAjuste).length;
+  const totalFixos = gastosAn().filter(g => g.categoria === 'tiago' && g.ym === tiagoCurrentYM && g.isFixo && !g.isAjuste).length;
+  const totalVar = gastosAn().filter(g => g.categoria === 'tiago' && g.ym === tiagoCurrentYM && !g.isFixo && !g.isAjuste).length;
   const totalPendT = totaisMesTiago.pendentes.length;
-  const totalPagosT = state.gastos.filter(g => g.categoria === 'tiago' && g.ym === tiagoCurrentYM && g.pago !== false && !g.isAjuste).length;
+  const totalPagosT = gastosAn().filter(g => g.categoria === 'tiago' && g.ym === tiagoCurrentYM && g.pago !== false && !g.isAjuste).length;
   const filtersHtml = `
     <div class="filter-row">
       <button class="filter ${tiagoFilter === 'todos' ? 'active' : ''}" data-f="todos">todos · ${totalFixos + totalVar}</button>
@@ -20225,7 +20592,8 @@ function renderCartoesDetail(cartaoId) {
               <div class="sr-ico" style="background:${member ? `color-mix(in srgb, ${member.cor} 14%, var(--bg-elevated))` : 'var(--bg-sunken)'};color:${member ? member.cor : 'var(--ink-mute)'};">${member ? memberIconeHtml(member) : '?'}</div>
               <div class="sr-body">
                 <div class="sr-title">${escapeHtml(g.nome || g.subcategoria)}</div>
-                <div class="sr-meta">${dd}/${mm} · ${escapeHtml(member ? member.nome : '?')} · ${escapeHtml(g.subcategoria)}${parcLabel}</div>
+                <div class="sr-meta">${dd}/${mm} · ${escapeHtml(member ? member.nome : '?')} · ${escapeHtml(g.subcategoria)}${parcLabel} ${_divididoChipHtml(g)}</div>
+                ${_divididoDetHtml(g)}
               </div>
               <div class="sr-value out">${reveal ? fmtBRL(g.valor) : '••••'}</div>
             </div>
@@ -22058,6 +22426,7 @@ function renderRevisaoItem(l) {
   } else {
     tags.push('<span class="ri-tag pendente">⚠ pendente</span>');
   }
+  if (l.partes && l.partes.length) tags.push('<span class="ri-tag" style="color:var(--gold-ink,#c9a45c);">⑂ dividido</span>'); /* v0.85.0 */
 
   return `
     <div class="revisao-item ${isSelected ? 'selected' : ''} ${isAttr ? 'atribuido' : 'pendente'}" data-rev-item="${l.id}">
@@ -22089,6 +22458,21 @@ function openItemAtribuicaoIndividual(itemId) {
   let st_ident = lanc.atribuido.identificacao || '';
   let st_isFixo = lanc.atribuido.isFixo === true;
   let st_desc = lanc.descricao;
+  /* v0.85.0: dividir o lançamento da fatura (o total continua o da fatura) */
+  let st_partes = Array.isArray(lanc.partes) ? lanc.partes.map(p => Object.assign({}, p)) : [];
+  function renderIndDv() {
+    const box = overlay.querySelector('#indDvBox');
+    if (!box) return;
+    const tem = st_partes.length > 0;
+    box.innerHTML = `<button type="button" class="dv-form-btn" id="indDividir"><span class="mico"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="M12 10l-6 5v6"/><path d="M12 10l6 5v6"/></svg></span>${tem ? 'editar divisão' : 'dividir'}</button>`
+      + (tem ? _partesResumoHtml(st_partes, lanc.valor, { categoria: st_cat, subcategoria: st_subc }) : '<span class="muted" style="font-size:11.5px;">separar parte do valor para outra pessoa ou outro tipo de gasto</span>');
+    box.querySelector('#indDividir').onclick = async () => {
+      const r = await abrirDivisaoGasto({ total: lanc.valor, titulo: lanc.descricao, principal: () => ({ categoria: st_cat, subcategoria: st_subc }), partes: st_partes });
+      if (r === null) return;
+      st_partes = r;
+      renderIndDv();
+    };
+  }
 
   const overlay = document.createElement('div');
   overlay.style.cssText = `
@@ -22142,6 +22526,8 @@ function openItemAtribuicaoIndividual(itemId) {
           <span class="sl"></span>
         </label>
       </div>
+
+      <div class="dv-form-box" id="indDvBox" style="margin-top:14px;"></div>
 
       <div style="display:flex;gap:10px;margin-top:18px;">
         <button class="btn btn-secondary" id="indCancel">Cancelar</button>
@@ -22290,6 +22676,7 @@ function openItemAtribuicaoIndividual(itemId) {
   updateOkBtn();
 
   overlay.querySelector('#indCancel').onclick = () => overlay.remove();
+  renderIndDv(); /* v0.85.0 */
   overlay.querySelector('#indOk').onclick = () => {
     if (!st_cat || !st_subc) return;
     const identFinal = (overlay.querySelector('#indIdent').value || '').trim();
@@ -22304,6 +22691,7 @@ function openItemAtribuicaoIndividual(itemId) {
     };
     /* Edição manual: descarta marcação de alias-auto, pois a decisão é nova */
     if (lanc.aliasAplicado) delete lanc.aliasAplicado;
+    if (st_partes.length) lanc.partes = st_partes; else delete lanc.partes; /* v0.85.0 */
     overlay.remove();
     renderRevisao();
   };
@@ -22584,6 +22972,7 @@ function aplicarLancamentosImportados(lancs, cardId) {
       dataPagamento: dataVenc,
       categoriaPendente: isPendente
     };
+    { const _pl = _partesLimpas(l.partes, l.valor); if (_pl && _pl.length) novoGasto.partes = _pl; } /* v0.85.0 */
     if (l.parcela) {
       novoGasto.parcela = l.parcela;
     }
@@ -24031,6 +24420,7 @@ function _rexRenderList() {
   host.querySelectorAll('[data-rex-ignorar]').forEach(b => { b.onclick = () => _rexIgnorar(num(b, 'rexIgnorar'), true); });
   host.querySelectorAll('[data-rex-restaurar]').forEach(b => { b.onclick = () => _rexIgnorar(num(b, 'rexRestaurar'), false); });
   host.querySelectorAll('[data-rex-fonte]').forEach(b => { b.onclick = () => _rexEscolherFonte(num(b, 'rexFonte')); });
+  host.querySelectorAll('[data-rex-dividir]').forEach(b => { b.onclick = () => _rexDividir(num(b, 'rexDividir')); }); /* v0.85.0 */
   host.querySelectorAll('[data-rex-classif]').forEach(btn => {
     btn.onclick = () => _rexAbrirPickerClassificacao(num(btn, 'rexClassif'));
   });
@@ -24151,6 +24541,7 @@ function _rexRenderRow(l, idxGlobal) {
         </button>
         ${badge}
       </div>
+      ${_partesResumoHtml(l.partes, l.valor, { categoria: cat, subcategoria: sub })}
       ${l.baixaRecusada ? `<div class="rex-row-classif"><button type="button" data-rex-revincular="${idxGlobal}" style="background:none;border:none;padding:0;font:inherit;font-size:12px;color:var(--ink-mute);text-decoration:underline;cursor:pointer;">↩ voltar a dar baixa em ${escapeHtml(l.baixaRecusada.nome)}</button></div>` : ''}
     `;
   } else if (l.tipo === 'ENTRADA_RENDA' || l.tipo === 'ENTRADA_RENDIMENTO') {
@@ -24196,6 +24587,7 @@ function _rexRenderRow(l, idxGlobal) {
         ${l.excluir
           ? `<button type="button" class="rex-act" data-rex-restaurar="${idxGlobal}">↩ voltar para a fila</button>`
           : `<button type="button" class="rex-act ok" data-rex-incluir1="${idxGlobal}">✓ incluir</button>
+             ${((l.tipo === 'SAIDA_CONSUMO' || l.tipo === 'SAIDA_TARIFA') && !l.baixaFixo) ? `<button type="button" class="rex-act dv" data-rex-dividir="${idxGlobal}">${(l.partes && l.partes.length) ? '⑂ dividido' : '⑂ dividir'}</button>` : ''}
              <button type="button" class="rex-act duv${l.duvida ? ' on' : ''}" data-rex-duvida="${idxGlobal}">${l.duvida ? '✓ dúvida' : '? dúvida'}</button>
              <button type="button" class="rex-act ign" data-rex-ignorar="${idxGlobal}">✕ ignorar</button>`}
       </div>
@@ -24444,6 +24836,24 @@ function _rexAbrirPickerClassificacao(idx) {
     sheet2.remove();
     _rexAtualizarRow(idx);
   };
+}
+
+/* v0.85.0: dividir uma linha do extrato antes de incluir (o gasto nasce com as partes) */
+async function _rexDividir(idx) {
+  const l = revisaoExtratoState.lancs[idx];
+  if (!l) return;
+  const principal = () => {
+    const sug = (!l.classifManual && l.aliasSugerido) ? l.aliasSugerido : null;
+    return {
+      categoria: l.classifManualCategoria || (sug && sug.categoria) || 'tiago',
+      subcategoria: l.classifManualSubcategoria || (sug && sug.subcategoria) || (l.tipo === 'SAIDA_TARIFA' ? _subTarifaPadrao() : 'a classificar')
+    };
+  };
+  const r = await abrirDivisaoGasto({ total: l.valor, titulo: l.classifManualNome || l.descricaoOriginal, principal, partes: l.partes || [] });
+  if (r === null) return;
+  if (r.length) l.partes = r; else delete l.partes;
+  salvarRascunhoRevisao();
+  _rexAtualizarRow(idx);
 }
 
 function _capitalizar(s) {
@@ -24696,7 +25106,8 @@ function aplicarLancamentosExtratoImportados(lancs, contaId, opts) {
         dataPagamento: l.dataISO,
         origem: 'extrato',
         extratoFp: l.fp || null,
-        loteImportacaoId: lote.id
+        loteImportacaoId: lote.id,
+        ...((_partesLimpas(l.partes, l.valor) || []).length ? { partes: _partesLimpas(l.partes, l.valor) } : {}) /* v0.85.0 */
       });
       lote.gastoIds.push(id);
       nGastos++;

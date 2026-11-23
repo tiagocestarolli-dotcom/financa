@@ -27,6 +27,13 @@ node tests/run.js index.html
 - estornos Sicoob e BTG;
 - ano das faturas de janeiro;
 - mescla de sincronização entre aparelhos.
+- lançamento dividido (partes de um gasto contadas por pessoa e tipo de gasto, com o total intacto).
+
+## Lançamento dividido (desde a v0.85.0)
+
+- `g.partes = [{ id, valor, categoria, subcategoria, nome }]` guarda os pedaços de um gasto; o restante (total − partes) fica na classificação do próprio gasto e não é gravado.
+- O total (`g.valor`) é o que conciliação, extrato, saldo de conta e fatura enxergam — nada muda para eles.
+- Toda conta por pessoa ou tipo de gasto lê `gastosAn()`, que abre os divididos em pedaços (`_parteDe` aponta o gasto original). Se as partes passarem do total, a divisão é ignorada nas contas.
 
 Ao mexer em um leitor de banco, acrescente o caso em `tests/` com dados fictícios montados no formato real.
 

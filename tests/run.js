@@ -102,5 +102,36 @@ const perto = (a, b) => Math.abs(a - b) < 0.005;
   t(r.igualRemoto && r.igualLocal, 'sync: mesma lista em outra ordem é igual');
 }
 
+/* ---------- v0.85.0: lançamento dividido ---------- */
+{
+  eval(['_r2', '_temPartes', 'partesDoGasto', '_expandirGasto', 'gastosAn', '_colapsarPartes', '_partesLimpas',
+    '_relGastoConta', 'relCalcCatSubcats', 'totaisCategoriaMes'].map(grab).join('\n'));
+  global.isInvest = (c, s) => s === 'Investimentos';
+  global._isInvestRuntime = (g) => !!g && (g.isInvest === true || isInvest(g.categoria, g.subcategoria));
+  const merc = { id: 'm1', categoria: 'casa', subcategoria: 'Alimentação', nome: 'Supermercado', valor: 600, ym: '2026-11', data: '2026-11-20', pago: true,
+    partes: [{ id: 'p1', valor: 180, categoria: 'tiago', subcategoria: 'Suplementos', nome: 'whey' }] };
+  const outro = { id: 'o1', categoria: 'casa', subcategoria: 'Alimentação', nome: 'Padaria', valor: 50, ym: '2026-11', data: '2026-11-21', pago: true };
+  state.gastos = [merc, outro];
+  const ps = partesDoGasto(merc);
+  t(ps.length === 2 && perto(ps[0].valor, 420) && ps[0].resto && perto(ps[1].valor, 180), 'dividido: restante 420 + parte 180');
+  const an = gastosAn();
+  t(an.length === 3 && perto(an.reduce((s, g) => s + g.valor, 0), 650), 'dividido: total intacto na lista analítica (650)');
+  t(an.find(g => g.categoria === 'tiago')._parteDe === 'm1', 'dividido: parte aponta para o gasto original');
+  t(perto(totaisCategoriaMes('casa', '2026-11').total, 470) && perto(totaisCategoriaMes('tiago', '2026-11').total, 180), 'dividido: Casa 470, Tiago 180');
+  const sc = relCalcCatSubcats('tiago', '2026-11');
+  t(sc.subcats.length === 1 && sc.subcats[0].nome === 'Suplementos' && perto(sc.total, 180), 'dividido: subcategoria da parte no relatório');
+  t(state.gastos.length === 2 && perto(state.gastos[0].valor, 600), 'dividido: o lançamento original continua um só, de 600');
+  const ext = _colapsarPartes(an.filter(g => ['casa', 'tiago'].indexOf(g.categoria) >= 0));
+  t(ext.length === 2 && ext.some(g => g.id === 'm1' && perto(g.valor, 600) && g.partes), 'dividido: extrato com as duas pessoas mostra 1 linha de 600');
+  const soCasa = _colapsarPartes(an.filter(g => g.categoria === 'casa'));
+  t(soCasa.length === 2 && soCasa.some(g => g._parteDe === 'm1' && perto(g.valor, 420)), 'dividido: extrato só da Casa mostra o pedaço de 420');
+  t(_partesLimpas([{ valor: 700, categoria: 'tiago', subcategoria: 'X' }], 600) === null, 'dividido: partes acima do total são recusadas');
+  t(_partesLimpas([{ valor: 0, categoria: 'tiago' }], 600).length === 0, 'dividido: parte zerada é descartada');
+  merc.valor = 150; /* total corrigido para menos que as partes: divisão ignorada, total nunca diverge */
+  t(partesDoGasto(merc) === null && perto(gastosAn().reduce((s, g) => s + g.valor, 0), 200), 'dividido: partes inválidas não alteram o total');
+  delete merc.partes; merc.valor = 600;
+  t(gastosAn() === state.gastos, 'dividido: sem divisão a lista é a mesma (sem custo)');
+}
+
 console.log(`testes: ${ok} ok, ${falhas} falha(s)`);
 process.exit(falhas ? 1 : 0);
