@@ -133,5 +133,84 @@ const perto = (a, b) => Math.abs(a - b) < 0.005;
   t(gastosAn() === state.gastos, 'dividido: sem divisão a lista é a mesma (sem custo)');
 }
 
+/* ---------- v0.85.1 · fila do extrato: memória, duplicata e baixa só com confirmação ---------- */
+{
+  const stmt = (nome) => { const i = src.indexOf('const ' + nome + ' = '); if (i < 0) throw new Error('não achei ' + nome); return src.slice(i, src.indexOf(';\n', i) + 1); };
+  const cod = ['ALIAS_PREFIXOS_REMOVIVEIS', 'ALIAS_STOPWORDS_EXTRATO', 'ALIAS_PREFIXOS_EXTRAS', 'EXTRATO_TOKENS_GENERICOS', 'EXTRATO_RE_TRANSFERENCIA'].map(stmt).join('\n') + '\n' +
+    ['_ehStopExtrato', '_limparPrefixosExtrato', 'extrairChaveAlias', 'buscarAliasParaDescricao', '_diasEntre', '_membroNaDescricaoExtrato',
+     '_afinidadeNomeExtrato', '_detectarPotencialMatch', 'dedupExtrato', 'detectarBaixasPendentes', 'nivelAliasSaida', 'aplicarAliasesExtrato',
+     '_extratoFpBase', 'atribuirFpExtrato'].map(grab).join('\n');
+  const F = eval('(function(){' + cod + '\nreturn { extrairChaveAlias, buscarAliasParaDescricao, _membroNaDescricaoExtrato, _afinidadeNomeExtrato, dedupExtrato, detectarBaixasPendentes, nivelAliasSaida, aplicarAliasesExtrato, atribuirFpExtrato }; })()');
+  const antes = global.state;
+  global.state = {
+    members: { casa: { nome: 'Casa' }, ana: { nome: 'Ana' }, bruno: { nome: 'Bruno' }, tiago: { nome: 'Titular' } },
+    contas: [{ id: 'itau' }], entradas: [],
+    aliasItems: [
+      { id: 'a1', chave: 'DÉBITO', categoria: 'casa', subcategoria: 'Alimentação', identificacao: 'Mercado Exemplo', contagemUso: 60 },
+      { id: 'a2', chave: 'BRUNO', categoria: 'casa', subcategoria: 'Pet', contagemUso: 20 },
+      { id: 'a3', chave: 'DIARISTA', categoria: 'casa', subcategoria: 'Diaristas', identificacao: 'Mercado - TRANSF', contagemUso: 12 },
+      { id: 'a4', chave: 'DIARISTA', categoria: 'casa', subcategoria: 'Diaristas', valor: 700, contagemUso: 3 },
+      { id: 'a5', chave: 'PADARIA', categoria: 'casa', subcategoria: 'Alimentação', contagemUso: 1 }
+    ],
+    gastos: [
+      { id: 'g1', nome: 'Unha', categoria: 'bruno', valor: 270, data: '2026-12-08', contaId: 'itau', pagamento: 'pix' },
+      { id: 'g2', nome: 'Costureira', categoria: 'casa', valor: 100, data: '2026-12-03', contaId: 'itau', pagamento: 'pix' },
+      { id: 'g3', nome: 'Motorista', categoria: 'casa', valor: 40, data: '2026-12-08', contaId: 'itau', pagamento: 'pix', extratoFp: 'itau|2026-12-05|40.00|-|PIX ENVIADO MOTORISTA EXEMPLO#1' },
+      { id: 'p1', nome: 'Secretaria Hospital', categoria: 'tiago', valor: 40, data: '2026-12-25', ym: '2026-12', pago: false, isFixo: true, pagamento: 'pix' },
+      { id: 'p2', nome: 'Aluguel', categoria: 'casa', valor: 9570, data: '2026-12-10', ym: '2026-12', pago: false, isFixo: true, pagamento: 'boleto' },
+      { id: 'p3', nome: 'Professora Fulana', categoria: 'ana', valor: 1500, data: '2026-12-28', ym: '2026-12', pago: false, pagamento: 'pix' }
+    ]
+  };
+  const mk = (data, desc, valor) => ({ dataISO: data, descricaoOriginal: desc, valor, sinal: '-', tipo: 'SAIDA_CONSUMO', excluir: false });
+  t(F.extrairChaveAlias('COMPRA DÉBITO PADARIA EXEMPLO-LJ01') === 'PADARIA', 'memória: "COMPRA DÉBITO X" usa o nome da loja como chave (veio ' + F.extrairChaveAlias('COMPRA DÉBITO PADARIA EXEMPLO-LJ01') + ')');
+  t(F.extrairChaveAlias('DÉBITO AUTOMÁTICO DA OPERADORA EXEMPLO 123') === 'OPERADORA', 'memória: débito automático pula o tipo');
+  t(F.extrairChaveAlias('PAGAMENTO DE PIX QR CODE LOJA EXEMPLO S.A.') === 'LOJA EXEMPLO', 'memória: PIX QR Code pula o tipo');
+  t(F.extrairChaveAlias('PAGAMENTO DE BOLETO EMPRESA EXEMPLO LTDA') === 'EMPRESA', 'memória: boleto pula o tipo');
+  t(F.buscarAliasParaDescricao('COMPRA DÉBITO RESTAURANTE QUALQUER', null, 50) === null, 'memória: chave-lixo "DÉBITO" fica de quarentena');
+  t(F._membroNaDescricaoExtrato('PIX ENVIADO BRUNO DE TAL EXEMPLO') === 'bruno', 'família: PIX para membro é reconhecido');
+  t(F._membroNaDescricaoExtrato('COMPRA DÉBITO BRUNO LANCHES') === null, 'família: compra em loja com nome de pessoa não conta');
+
+  const L = [
+    mk('2026-12-08', 'PIX ENVIADO BRUNO DE TAL EXEMPLO', 270),   /* 0: já lançado à mão no mesmo dia */
+    mk('2026-12-09', 'PIX ENVIADO BRUNO DE TAL EXEMPLO', 100),   /* 1: valor igual a gasto de outra pessoa, 6 dias antes */
+    mk('2026-12-08', 'PIX ENVIADO BRUNO DE TAL EXEMPLO', 40),    /* 2: valor igual a pendente de OUTRA pessoa */
+    mk('2026-12-05', 'PIX ENVIADO FULANO MOTORISTA', 40),        /* 3: valor igual a pendente, sem nome em comum */
+    mk('2026-12-10', 'PAGAMENTO DE BOLETO IMOBILIARIA EXEMPLO', 9570), /* 4: só valor → pergunta */
+    mk('2026-12-12', 'PIX ENVIADO DIARISTA EXEMPLO DA SILVA', 700),    /* 5: memória por valor, 3 usos */
+    mk('2026-12-12', 'PIX ENVIADO DIARISTA EXEMPLO DA SILVA', 230),    /* 6: memória geral → sugestão */
+    mk('2026-12-12', 'COMPRA DÉBITO PADARIA EXEMPLO-LJ01', 30),        /* 7: 1 uso → sugestão */
+    mk('2026-12-20', 'PIX ENVIADO FULANA PROFESSORA', 1500)            /* 8: nome em comum → baixa sugerida forte */
+  ];
+  F.atribuirFpExtrato(L, 'itau');
+  F.detectarBaixasPendentes(L, 'itau');
+  F.dedupExtrato(L, 'itau');
+  F.aplicarAliasesExtrato(L);
+  t(!L.some(l => l.excluir), 'fila: nada é ignorado sozinho por coincidência de valor');
+  t(L[0].potencialMatch && L[0].potencialMatch.confianca === 'alta', 'duplicata: mesmo valor, conta e dia vira pergunta');
+  t(!L[1].potencialMatch, 'duplicata: valor igual em outro dia, sem nome nem pessoa em comum, não é marcado');
+  t(!L[2].baixaFixo, 'baixa: PIX para um filho não dá baixa em conta pendente de outra pessoa');
+  t(!L[2].potencialMatch, 'duplicata: gasto que veio de outra linha do extrato não conta como duplicata');
+  t(L[3].baixaFixo && L[3].baixaFixo.semNome === true && !L[3].baixaFixo.confirmada, 'baixa: só valor igual vira pergunta, não baixa direta');
+  t(L[4].baixaFixo && L[4].baixaFixo.semNome === true, 'baixa: boleto de mesmo valor é sugerido para confirmar');
+  t(L[8].baixaFixo && !L[8].baixaFixo.semNome && L[8].baixaFixo.gastoId === 'p3', 'baixa: nome em comum reconhece a conta');
+  t(L[2].aliasSugerido && L[2].aliasSugerido.categoria === 'bruno' && L[2].aliasSugerido.nivel === 'sugestao' && L[2].aliasSugerido.subcategoria === 'a classificar', 'família: PIX para membro sugere a pessoa, ignora a memória geral do nome');
+  t(L[5].aliasSugerido && L[5].aliasSugerido.nivel === 'auto' && L[5].aliasSugerido.subcategoria === 'Diaristas', 'memória: PIX de valor exato com 3 usos é automático');
+  t(L[6].aliasSugerido && L[6].aliasSugerido.nivel === 'sugestao' && L[6].aliasSugerido.identificacao === null, 'memória: PIX de outro valor é só sugestão e não herda o nome');
+  t(L[7].aliasSugerido && L[7].aliasSugerido.nivel === 'sugestao', 'memória: compra com menos de 3 usos é só sugestão');
+  global.state = antes;
+}
+/* ---------- v0.85.1 · conciliação com lançamentos do dia ainda sem saldo ---------- */
+{
+  const txt = ['JOAO EXEMPLO TESTE', 'Período de visualizaç ã o: 04/12/2026 até 11/12/2026', 'Lançamentos futuros', 'Saídas futuras',
+    '01/01/2027   PIX AGENDADO   FULANA DE TAL   -400,00', 'Lançamentos',
+    '10/12/2026   ESTORNO DE COMPRA', 'DÉBITO', 'LOJA EXEMPLO   356,69',
+    '10/12/2026   PIX ENVIADO   BELTRANO EXEMPLO   -300,00',
+    '09/12/2026   1.000,00', '09/12/2026   COMPRA DÉBITO   LOJA EXEMPLO   -200,00',
+    '08/12/2026   1.200,00', 'Posição consolidada'].join('\n');
+  const r = parserExtratoItau(txt);
+  t(r.lancs.length === 3, 'itaú: lançamentos do dia sem saldo continuam lidos (veio ' + r.lancs.length + ')');
+  t(r.audit && r.audit.fecha === true && r.audit.semSaldoDoDia === 2, 'itaú: conciliação ignora o dia ainda sem saldo ' + JSON.stringify(r.audit));
+}
+
 console.log(`testes: ${ok} ok, ${falhas} falha(s)`);
 process.exit(falhas ? 1 : 0);
