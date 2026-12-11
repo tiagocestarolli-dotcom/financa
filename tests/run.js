@@ -150,12 +150,16 @@ const perto = (a, b) => Math.abs(a - b) < 0.005;
       { id: 'a2', chave: 'BRUNO', categoria: 'casa', subcategoria: 'Pet', contagemUso: 20 },
       { id: 'a3', chave: 'DIARISTA', categoria: 'casa', subcategoria: 'Diaristas', identificacao: 'Mercado - TRANSF', contagemUso: 12 },
       { id: 'a4', chave: 'DIARISTA', categoria: 'casa', subcategoria: 'Diaristas', valor: 700, contagemUso: 3 },
+      { id: 'a6', chave: 'BRUNO', categoria: 'tiago', subcategoria: 'Transporte', valor: 100, contagemUso: 1 },
+      { id: 'a7', chave: 'BRUNO', categoria: 'bruno', subcategoria: 'Alimentação', valor: 270, contagemUso: 1 },
       { id: 'a5', chave: 'PADARIA', categoria: 'casa', subcategoria: 'Alimentação', contagemUso: 1 }
     ],
     gastos: [
       { id: 'g1', nome: 'Unha', categoria: 'bruno', valor: 270, data: '2026-12-08', contaId: 'itau', pagamento: 'pix' },
       { id: 'g2', nome: 'Costureira', categoria: 'casa', valor: 100, data: '2026-12-03', contaId: 'itau', pagamento: 'pix' },
       { id: 'g3', nome: 'Motorista', categoria: 'casa', valor: 40, data: '2026-12-08', contaId: 'itau', pagamento: 'pix', extratoFp: 'itau|2026-12-05|40.00|-|PIX ENVIADO MOTORISTA EXEMPLO#1' },
+      { id: 'g4', nome: 'Roupa', categoria: 'bruno', valor: 55, data: '2026-12-03', contaId: 'btg', pagamento: 'pix' },
+      { id: 'g5', nome: 'Lanche', categoria: 'bruno', valor: 66, data: '2026-12-06', contaId: 'btg', pagamento: 'pix' },
       { id: 'p1', nome: 'Secretaria Hospital', categoria: 'tiago', valor: 40, data: '2026-12-25', ym: '2026-12', pago: false, isFixo: true, pagamento: 'pix' },
       { id: 'p2', nome: 'Aluguel', categoria: 'casa', valor: 9570, data: '2026-12-10', ym: '2026-12', pago: false, isFixo: true, pagamento: 'boleto' },
       { id: 'p3', nome: 'Professora Fulana', categoria: 'ana', valor: 1500, data: '2026-12-28', ym: '2026-12', pago: false, pagamento: 'pix' }
@@ -181,6 +185,8 @@ const perto = (a, b) => Math.abs(a - b) < 0.005;
     mk('2026-12-12', 'COMPRA DÉBITO PADARIA EXEMPLO-LJ01', 30),        /* 7: 1 uso → sugestão */
     mk('2026-12-20', 'PIX ENVIADO FULANA PROFESSORA', 1500)            /* 8: nome em comum → baixa sugerida forte */
   ];
+  L.push(mk('2026-12-09', 'PIX ENVIADO BRUNO DE TAL EXEMPLO', 55));  /* 9: mesma pessoa, 6 dias antes → sem aviso */
+  L.push(mk('2026-12-09', 'PIX ENVIADO BRUNO DE TAL EXEMPLO', 66));  /* 10: mesma pessoa, 3 dias antes → aviso */
   F.atribuirFpExtrato(L, 'itau');
   F.detectarBaixasPendentes(L, 'itau');
   F.dedupExtrato(L, 'itau');
@@ -188,12 +194,16 @@ const perto = (a, b) => Math.abs(a - b) < 0.005;
   t(!L.some(l => l.excluir), 'fila: nada é ignorado sozinho por coincidência de valor');
   t(L[0].potencialMatch && L[0].potencialMatch.confianca === 'alta', 'duplicata: mesmo valor, conta e dia vira pergunta');
   t(!L[1].potencialMatch, 'duplicata: valor igual em outro dia, sem nome nem pessoa em comum, não é marcado');
+  t(!L[9].potencialMatch, 'duplicata: valor igual há 6 dias não gera aviso, mesmo com a mesma pessoa');
+  t(L[10].potencialMatch && L[10].potencialMatch.confianca === 'media', 'duplicata: valor igual há 3 dias com a mesma pessoa gera aviso');
   t(!L[2].baixaFixo, 'baixa: PIX para um filho não dá baixa em conta pendente de outra pessoa');
   t(!L[2].potencialMatch, 'duplicata: gasto que veio de outra linha do extrato não conta como duplicata');
   t(L[3].baixaFixo && L[3].baixaFixo.semNome === true && !L[3].baixaFixo.confirmada, 'baixa: só valor igual vira pergunta, não baixa direta');
   t(L[4].baixaFixo && L[4].baixaFixo.semNome === true, 'baixa: boleto de mesmo valor é sugerido para confirmar');
   t(L[8].baixaFixo && !L[8].baixaFixo.semNome && L[8].baixaFixo.gastoId === 'p3', 'baixa: nome em comum reconhece a conta');
   t(L[2].aliasSugerido && L[2].aliasSugerido.categoria === 'bruno' && L[2].aliasSugerido.nivel === 'sugestao' && L[2].aliasSugerido.subcategoria === 'a classificar', 'família: PIX para membro sugere a pessoa, ignora a memória geral do nome');
+  t(L[1].aliasSugerido && L[1].aliasSugerido.categoria === 'bruno' && L[1].aliasSugerido.porMembro === true, 'família: memória por valor de outra pessoa com 1 uso não vence a pessoa do PIX');
+  t(L[0].aliasSugerido && L[0].aliasSugerido.categoria === 'bruno' && L[0].aliasSugerido.subcategoria === 'Alimentação', 'família: memória por valor da própria pessoa é mantida');
   t(L[5].aliasSugerido && L[5].aliasSugerido.nivel === 'auto' && L[5].aliasSugerido.subcategoria === 'Diaristas', 'memória: PIX de valor exato com 3 usos é automático');
   t(L[6].aliasSugerido && L[6].aliasSugerido.nivel === 'sugestao' && L[6].aliasSugerido.identificacao === null, 'memória: PIX de outro valor é só sugestão e não herda o nome');
   t(L[7].aliasSugerido && L[7].aliasSugerido.nivel === 'sugestao', 'memória: compra com menos de 3 usos é só sugestão');
