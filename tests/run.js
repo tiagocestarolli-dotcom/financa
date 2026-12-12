@@ -222,5 +222,57 @@ const perto = (a, b) => Math.abs(a - b) < 0.005;
   t(r.audit && r.audit.fecha === true && r.audit.semSaldoDoDia === 2, 'itaú: conciliação ignora o dia ainda sem saldo ' + JSON.stringify(r.audit));
 }
 
+/* ---------- v0.86.0 · compra de cartão lançada à mão ---------- */
+{
+  eval(['ymAdd', 'dataToYM', 'ymFaturaDaCompra', 'obterDataVencimentoFatura', 'calcularTotalFatura', 'buscarPagamentoFatura',
+    'recalcularPagamentoFatura', 'acharCompraManualCartao', 'juntarCompraManualComFatura', 'migrarComprasManuaisCartao'].map(grab).join('\n'));
+  /* fechamento antes do vencimento no mesmo mês (fecha 12, vence 20) */
+  const cA = { id: 'cA', vencimento: 20, fechamento: 12 };
+  t(ymFaturaDaCompra(cA, '2026-12-11') === '2026-12', 'fatura: compra antes do fechamento entra na fatura do mês');
+  t(ymFaturaDaCompra(cA, '2026-12-12') === '2027-01', 'fatura: compra no dia do fechamento vai para a seguinte');
+  /* fechamento no fim do mês, vencimento no começo do seguinte (fecha 28, vence 5) */
+  const cB = { id: 'cB', vencimento: 5, fechamento: 28 };
+  t(ymFaturaDaCompra(cB, '2026-12-12') === '2027-01', 'fatura: fecha 28 / vence 5 — compra de 12/12 cai em janeiro');
+  t(ymFaturaDaCompra(cB, '2026-12-29') === '2027-02', 'fatura: fecha 28 / vence 5 — compra de 29/12 cai em fevereiro');
+  t(ymFaturaDaCompra({ vencimento: 10, fechamento: 31 }, '2027-02-27') === '2027-03', 'fatura: fechamento 31 em mês curto');
+  t(ymFaturaDaCompra({ vencimento: 15 }, '2026-12-12') === '2027-01', 'fatura: sem fechamento cadastrado usa 7 dias antes do vencimento');
+  t(obterDataVencimentoFatura(cB, '2027-01') === '2027-01-05', 'fatura: data de vencimento');
+
+  const antes = global.state;
+  global.state = { cards: [cB], gastos: [
+    { id: 'm1', pagamento: 'cartao', cardId: 'cB', valor: 150, data: '2027-01-05', ym: '2027-01', dataCompra: '2026-12-12', isCompraManualCartao: true, pago: false, categoria: 'casa', subcategoria: 'Casa', nome: 'Loja Exemplo' },
+    { id: 'm2', pagamento: 'cartao', cardId: 'cB', valor: 80, data: '2027-01-05', ym: '2027-01', dataCompra: '2026-12-12', isCompraManualCartao: true, pago: false },
+    { id: 'x1', pagamento: 'cartao', cardId: 'cB', valor: 150, data: '2027-01-05', ym: '2027-01', dataCompra: '2026-12-12', descricaoBruta: 'OUTRA', pago: true }
+  ] };
+  const usados = new Set();
+  const a1 = acharCompraManualCartao({ valor: 150, data: '2026-12-13' }, 'cB', usados);
+  t(a1 && a1.id === 'm1', 'juntar: acha a compra à mão por cartão + valor + data até 3 dias');
+  t(acharCompraManualCartao({ valor: 150, data: '2026-12-17' }, 'cB', usados) === null, 'juntar: mais de 3 dias não casa');
+  t(acharCompraManualCartao({ valor: 150.5, data: '2026-12-12' }, 'cB', usados) === null, 'juntar: valor diferente não casa');
+  t(acharCompraManualCartao({ valor: 150, data: '2026-12-12' }, 'outro', usados) === null, 'juntar: outro cartão não casa');
+  usados.add('m1');
+  t(acharCompraManualCartao({ valor: 150, data: '2026-12-12' }, 'cB', usados) === null, 'juntar: a mesma compra à mão não casa duas vezes');
+  juntarCompraManualComFatura(a1, { valor: 150, data: '2026-12-13', descricaoBruta: 'LOJA EXEMPLO SP', descricao: 'Loja' }, '2027-01-05');
+  t(a1.pago === true && !a1.isCompraManualCartao && a1.descricaoBruta === 'LOJA EXEMPLO SP' && a1.dataCompra === '2026-12-13' && a1.categoria === 'casa',
+    'juntar: vira o lançamento real e mantém a classificação feita à mão');
+  t(state.gastos.length === 3 && perto(calcularTotalFatura('cB', '2027-01'), 380), 'juntar: nada duplicado no total da fatura');
+
+  /* migração dos lançados pelo modelo antigo */
+  global.state = { cards: [cB], gastos: [
+    { id: 'a', pagamento: 'cartao', cardId: 'cB', valor: 100, data: '2026-12-12', ym: '2026-12', pago: true, dataPagamento: '2026-12-12' },
+    { id: 'b', pagamento: 'cartao', cardId: 'cB', valor: 50, data: '2026-11-20', ym: '2026-11', pago: true },                       /* antes de dez/26: não mexe */
+    { id: 'c', pagamento: 'cartao', cardId: 'cB', valor: 70, data: '2026-12-05', ym: '2026-12', descricaoBruta: 'IMPORTADO', dataCompra: '2026-11-10', pago: true },
+    { id: 'd', pagamento: 'cartao', cardId: 'cB', valor: 30, data: '2026-12-10', ym: '2026-12', isFixo: true, pago: true },
+    { id: 'e', pagamento: 'debito', contaId: 'itau', valor: 20, data: '2026-12-12', ym: '2026-12', pago: true },
+    { id: 'p', isPagamentoFatura: true, faturaCardId: 'cB', faturaYm: '2026-12', cardId: null, valor: 200, data: '2026-12-05', ym: '2026-12', pago: true }
+  ] };
+  t(migrarComprasManuaisCartao() === 1, 'migração: move só a compra avulsa lançada à mão de dez/26 em diante');
+  const ga = state.gastos.find(g => g.id === 'a');
+  t(ga.ym === '2027-01' && ga.data === '2027-01-05' && ga.dataCompra === '2026-12-12' && ga.pago === false && ga.isCompraManualCartao === true, 'migração: vai para a fatura de janeiro como "aguarda fatura"');
+  t(perto(state.gastos.find(g => g.id === 'p').valor, 100), 'migração: pagamento da fatura de dezembro é recalculado sem a compra');
+  t(migrarComprasManuaisCartao() === 0, 'migração: rodar de novo não muda nada');
+  global.state = antes;
+}
+
 console.log(`testes: ${ok} ok, ${falhas} falha(s)`);
 process.exit(falhas ? 1 : 0);

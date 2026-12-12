@@ -37,6 +37,13 @@ node tests/run.js index.html
 
 Ao mexer em um leitor de banco, acrescente o caso em `tests/` com dados fictícios montados no formato real.
 
+## Compra de cartão lançada à mão (desde a v0.86.0)
+
+- Cartão conta no mês da fatura. Uma compra avulsa lançada à mão no cartão entra na fatura em que será cobrada: `ymFaturaDaCompra(card, dataCompra)` usa o fechamento e o vencimento do cartão (compra antes do dia do fechamento = fatura que fecha no mês; no dia ou depois = a seguinte). O formulário mostra a fatura e deixa trocar.
+- O gasto fica com `isCompraManualCartao: true`, `pago: false`, `dataCompra` = data da compra e `data`/`ym` = vencimento da fatura. Aparece como "aguarda fatura" e entra nas faturas futuras como valor conhecido.
+- Na importação da fatura, `acharCompraManualCartao` procura o mesmo cartão + mesmo valor + data da compra a até 3 dias. O app pergunta uma a uma; se for a mesma, `juntarCompraManualComFatura` transforma o lançamento existente no real (mantém a classificação feita à mão) e nada é criado. Compras à mão que não vieram na fatura podem ser passadas para a próxima.
+- `migrarComprasManuaisCartao()` roda na abertura e move as compras avulsas lançadas pelo modelo antigo (de dez/2026 em diante) para a fatura certa.
+
 ## Dados na nuvem (desde a v0.84.0)
 
 Cada usuário tem `users/{uid}` no Firestore. O limite de 1 MB vale por documento, então os dados são divididos por mês:

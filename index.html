@@ -5905,7 +5905,7 @@ html:not([data-theme="escuro"]) .cat-empty, html:not([data-theme="escuro"]) .emp
 
 <div style="height: 28px;"></div>
 <div class="center muted" id="appVersionTag" style="font-size:12px;">
-  Finança · v0.85.2 · PIX para Marina, Heitor ou Juliana: a pessoa escrita no PIX vence uma memória por valor de outra pessoa ainda não confirmada 3 vezes (o PIX de R$ 100 para a Marina vinha sugerido como Tiago › Transporte); aviso de lançamento parecido só para valor igual em até 4 dias (era 7) · v0.85.1 · Fila do extrato não decide mais sozinha por valor: valor igual não ignora o lançamento nem dá baixa em conta pendente — a linha mostra o que o app achou e o botão diz o que vai acontecer (incluir, incluir como novo, dar baixa), sem tela extra; cada linha mostra pessoa, tipo de gasto, grupo e o nome com que o gasto será gravado; memória de compras no débito corrigida ("DÉBITO" deixou de ser a chave de todas as compras — acabou o nome "Vitalia" em tudo); PIX para Marina, Heitor ou Juliana sugere a pessoa e você escolhe o tipo de gasto; PIX para a mesma pessoa só é automático quando o valor exato já foi confirmado 3 vezes; conciliação do extrato não acusa mais diferença pelos lançamentos do dia ainda sem saldo · v0.85.0 · Lançamento dividido: botão "dividir" no gasto (ao lançar ou editar), na fila do extrato e na revisão da fatura — separa parte do valor para outra pessoa ou outro tipo de gasto (ex.: whey do Tiago ou ração do Bud dentro da compra do supermercado) sem mudar o total, que continua batendo com o extrato; o restante fica na classificação do gasto; Início, listas e relatórios contam cada parte onde ela pertence; chip "dividido" na linha mostra as partes; parcelas futuras herdam a divisão · v0.84.1 · Cabeçalho dos relatórios: valores grandes não saem mais do cartão no celular (em tela estreita os três valores ficam um embaixo do outro) · v0.84.0 · Dados divididos por mês na nuvem (gastos, entradas e transferências num documento por mês; o limite de 1 MB passa a valer para cada um), com cópia completa automática antes da divisão; cópia na nuvem diária e antes de cada importação de extrato ou fatura, últimas 14, guardada em pedaços · v0.83.0 · Sincronização: quando os dois aparelhos mudam o mesmo item, fica a versão gravada por último (antes ficava a do aparelho que abria depois, mesmo desatualizado); diário de cada sincronização e Auditoria de sincronização em Config › Backup & dados, com saldo por conta, item a item (sumiu, novo, mudou) e restaurar; tamanho dos dados na nuvem com o limite de 1 MB · v0.82.4 · Classificar (fila do extrato): o miolo rola e os botões salvar e cancelar ficam sempre visíveis · v0.82.3 · Extrato Itaú no layout novo (nov/2026): saldo do dia não vira mais entrada, descrições em várias linhas são lidas (antes sumiam), PIX agendados e linhas do mês anterior ficam fora, rendimento reconhecido, aplicação/resgate e transferência para você mesmo ignorados por padrão, conciliação de saldo · v0.82.2 · Listas de Configurações legíveis no celular (gastos fixos, grupos, subcategorias, fontes, investimentos): nome inteiro em até duas linhas, valor ao lado e botões numa linha própria; títulos dos quadros de explicação visíveis · v0.82.1 · IR no Fluxo de Caixa: Marina e Heitor como seus dependentes; a Juliana aparece à parte, fora do total da sua declaração · v0.82.0 · Orçamento por tipo de gasto: limite mensal da família por subcategoria (Config › Planejamento, ou no detalhe do tipo de gasto), com o anel do Início mostrando quanto já foi usado e o detalhe mostrando quanto resta e se a projeção passa do limite · Fluxo de Caixa com a taxa de poupança (mês a mês e média dos meses fechados, investimento conta como poupado) e os gastos dedutíveis no IR do ano por pessoa (saúde sem teto, educação com teto de R$ 3.561,50) · v0.81.0 · Fluxo de Caixa trata o mês em curso como parcial (sem alerta de saldo negativo, com a média de entradas como referência); tela Gastos & Saídas sem o top 10 e o top nomes repetidos, grupos e identificações só quando existem · Relatórios na identidade navy: capa navy com fios dourados, títulos em Marcellus sem emoji, valores em cor neutra (coral só para alerta), texto secundário com contraste adequado; Fluxo de Caixa abre com o Tiago incluído; coluna Média preenchida no quem gastou · Relatório da família abre com o painel do Início: total com média, projeção e pago × a pagar, colunas dos 6 meses + o mês com valores, painéis por pessoa e por tipo de gasto (com quem gastou); capa com os mesmos rótulos da tela · Projeção do mês usa as faturas: com a fatura do cartão já importada, o cartão entra pelo valor real e só o débito é projetado pela média; cartão sem fatura ainda soma a média dele · Faturas futuras: na aba Cartões, quanto cada fatura vai custar nos próximos 12 meses (parcelas e fixos registrados + assinaturas estimadas), detalhe por mês e parcelamentos em curso com o mês em que terminam · Olho único no topo do Início: esconde e mostra todos os valores da família de uma vez (total, colunas, cartões, pessoa, listas) e fica sempre visível · Médias a partir de maio/2026: meses anteriores (só entradas de IR e gastos de teste) continuam nos gráficos mas ficam fora de médias, tendências e projeções — ajustável em Config · Cópias de segurança na nuvem: cópia automática semanal dos dados na sua conta (últimas 8), "fazer uma cópia agora" e restaurar em Config › Backup & dados · Correções da auditoria: estornos pareados no Sicoob e BTG, ano certo nas faturas de janeiro, Início atualiza ao reclassificar, app mais leve (sem Chart.js, PDF.js sob demanda), textos do regime do cartão · Início: total separado em pago × a pagar (toque abre as contas do mês) · cartão "Contas a vencer" com atrasadas, vence hoje e próximos 3 dias, e botão pagar · Sincronização: fim do loop "Dados atualizados de outro dispositivo" (comparação canônica, eco da própria gravação reconhecido) e baixa de pagamento que não pegava · projeção não conta mais os fixos duas vezes · Valores nas colunas dos gráficos do Início (rótulo curto em cima de cada coluna; tocar ou passar o mouse mostra o valor cheio, e no mês atual realizado + projeção) · Início: colunas dos últimos meses da pessoa selecionada (Casa, Marina, Heitor, Juliana) abaixo das abas, com realizado, projeção e média, animadas a cada troca · Início: linha de tendência substituída por colunas dos últimos 6 meses + atual (realizado sólido, projeção hachurada, média tracejada) · extrato e listas cronológicas legíveis nos sheets, com logos dos bancos e ícones de traço · Listas por subcategoria em caixas escuras (Início e Meus Gastos) · abertura em navy com barras da paleta · Logos do Itaú, Sicoob e BTG nas contas (lista, detalhe, chips de conta e resumo de importação) · Sheets e formulários em navy: campos escuros com foco dourado, chips e subcategorias com as cores da paleta (seleção na cor da pessoa, invest em azul), botão principal dourado · chip "— sem grupo —" legível · ícones de pessoa no formulário de gasto</div>
+  Finança · v0.86.0 · Compra de cartão lançada à mão passa a contar na fatura em que será cobrada (pelo fechamento do cartão), aparece como "aguarda fatura" e nas faturas futuras; ao importar a fatura, o app pergunta se é a mesma compra e junta sem duplicar · v0.85.2 · PIX para Marina, Heitor ou Juliana: a pessoa escrita no PIX vence uma memória por valor de outra pessoa ainda não confirmada 3 vezes (o PIX de R$ 100 para a Marina vinha sugerido como Tiago › Transporte); aviso de lançamento parecido só para valor igual em até 4 dias (era 7) · v0.85.1 · Fila do extrato não decide mais sozinha por valor: valor igual não ignora o lançamento nem dá baixa em conta pendente — a linha mostra o que o app achou e o botão diz o que vai acontecer (incluir, incluir como novo, dar baixa), sem tela extra; cada linha mostra pessoa, tipo de gasto, grupo e o nome com que o gasto será gravado; memória de compras no débito corrigida ("DÉBITO" deixou de ser a chave de todas as compras — acabou o nome "Vitalia" em tudo); PIX para Marina, Heitor ou Juliana sugere a pessoa e você escolhe o tipo de gasto; PIX para a mesma pessoa só é automático quando o valor exato já foi confirmado 3 vezes; conciliação do extrato não acusa mais diferença pelos lançamentos do dia ainda sem saldo · v0.85.0 · Lançamento dividido: botão "dividir" no gasto (ao lançar ou editar), na fila do extrato e na revisão da fatura — separa parte do valor para outra pessoa ou outro tipo de gasto (ex.: whey do Tiago ou ração do Bud dentro da compra do supermercado) sem mudar o total, que continua batendo com o extrato; o restante fica na classificação do gasto; Início, listas e relatórios contam cada parte onde ela pertence; chip "dividido" na linha mostra as partes; parcelas futuras herdam a divisão · v0.84.1 · Cabeçalho dos relatórios: valores grandes não saem mais do cartão no celular (em tela estreita os três valores ficam um embaixo do outro) · v0.84.0 · Dados divididos por mês na nuvem (gastos, entradas e transferências num documento por mês; o limite de 1 MB passa a valer para cada um), com cópia completa automática antes da divisão; cópia na nuvem diária e antes de cada importação de extrato ou fatura, últimas 14, guardada em pedaços · v0.83.0 · Sincronização: quando os dois aparelhos mudam o mesmo item, fica a versão gravada por último (antes ficava a do aparelho que abria depois, mesmo desatualizado); diário de cada sincronização e Auditoria de sincronização em Config › Backup & dados, com saldo por conta, item a item (sumiu, novo, mudou) e restaurar; tamanho dos dados na nuvem com o limite de 1 MB · v0.82.4 · Classificar (fila do extrato): o miolo rola e os botões salvar e cancelar ficam sempre visíveis · v0.82.3 · Extrato Itaú no layout novo (nov/2026): saldo do dia não vira mais entrada, descrições em várias linhas são lidas (antes sumiam), PIX agendados e linhas do mês anterior ficam fora, rendimento reconhecido, aplicação/resgate e transferência para você mesmo ignorados por padrão, conciliação de saldo · v0.82.2 · Listas de Configurações legíveis no celular (gastos fixos, grupos, subcategorias, fontes, investimentos): nome inteiro em até duas linhas, valor ao lado e botões numa linha própria; títulos dos quadros de explicação visíveis · v0.82.1 · IR no Fluxo de Caixa: Marina e Heitor como seus dependentes; a Juliana aparece à parte, fora do total da sua declaração · v0.82.0 · Orçamento por tipo de gasto: limite mensal da família por subcategoria (Config › Planejamento, ou no detalhe do tipo de gasto), com o anel do Início mostrando quanto já foi usado e o detalhe mostrando quanto resta e se a projeção passa do limite · Fluxo de Caixa com a taxa de poupança (mês a mês e média dos meses fechados, investimento conta como poupado) e os gastos dedutíveis no IR do ano por pessoa (saúde sem teto, educação com teto de R$ 3.561,50) · v0.81.0 · Fluxo de Caixa trata o mês em curso como parcial (sem alerta de saldo negativo, com a média de entradas como referência); tela Gastos & Saídas sem o top 10 e o top nomes repetidos, grupos e identificações só quando existem · Relatórios na identidade navy: capa navy com fios dourados, títulos em Marcellus sem emoji, valores em cor neutra (coral só para alerta), texto secundário com contraste adequado; Fluxo de Caixa abre com o Tiago incluído; coluna Média preenchida no quem gastou · Relatório da família abre com o painel do Início: total com média, projeção e pago × a pagar, colunas dos 6 meses + o mês com valores, painéis por pessoa e por tipo de gasto (com quem gastou); capa com os mesmos rótulos da tela · Projeção do mês usa as faturas: com a fatura do cartão já importada, o cartão entra pelo valor real e só o débito é projetado pela média; cartão sem fatura ainda soma a média dele · Faturas futuras: na aba Cartões, quanto cada fatura vai custar nos próximos 12 meses (parcelas e fixos registrados + assinaturas estimadas), detalhe por mês e parcelamentos em curso com o mês em que terminam · Olho único no topo do Início: esconde e mostra todos os valores da família de uma vez (total, colunas, cartões, pessoa, listas) e fica sempre visível · Médias a partir de maio/2026: meses anteriores (só entradas de IR e gastos de teste) continuam nos gráficos mas ficam fora de médias, tendências e projeções — ajustável em Config · Cópias de segurança na nuvem: cópia automática semanal dos dados na sua conta (últimas 8), "fazer uma cópia agora" e restaurar em Config › Backup & dados · Correções da auditoria: estornos pareados no Sicoob e BTG, ano certo nas faturas de janeiro, Início atualiza ao reclassificar, app mais leve (sem Chart.js, PDF.js sob demanda), textos do regime do cartão · Início: total separado em pago × a pagar (toque abre as contas do mês) · cartão "Contas a vencer" com atrasadas, vence hoje e próximos 3 dias, e botão pagar · Sincronização: fim do loop "Dados atualizados de outro dispositivo" (comparação canônica, eco da própria gravação reconhecido) e baixa de pagamento que não pegava · projeção não conta mais os fixos duas vezes · Valores nas colunas dos gráficos do Início (rótulo curto em cima de cada coluna; tocar ou passar o mouse mostra o valor cheio, e no mês atual realizado + projeção) · Início: colunas dos últimos meses da pessoa selecionada (Casa, Marina, Heitor, Juliana) abaixo das abas, com realizado, projeção e média, animadas a cada troca · Início: linha de tendência substituída por colunas dos últimos 6 meses + atual (realizado sólido, projeção hachurada, média tracejada) · extrato e listas cronológicas legíveis nos sheets, com logos dos bancos e ícones de traço · Listas por subcategoria em caixas escuras (Início e Meus Gastos) · abertura em navy com barras da paleta · Logos do Itaú, Sicoob e BTG nas contas (lista, detalhe, chips de conta e resumo de importação) · Sheets e formulários em navy: campos escuros com foco dourado, chips e subcategorias com as cores da paleta (seleção na cor da pessoa, invest em azul), botão principal dourado · chip "— sem grupo —" legível · ícones de pessoa no formulário de gasto</div>
 
   </section>
 
@@ -7547,7 +7547,13 @@ function _projRestante(filtro, meses, ym, diasMes, diaHoje, mediaTotal) {
     else deb[g.ym] = (deb[g.ym] || 0) + v;
   });
   let r = (_mediaDe(deb, meses) || 0) * frac;
-  Object.keys(card).forEach(cid => { if (!_faturaImportada(cid, ym)) r += _mediaDe(card[cid], meses) || 0; });
+  /* v0.86.0: compra de cartão já lançada à mão para a fatura do mês faz parte dessa
+     média — desconta para não contar duas vezes */
+  const jaLancado = {};
+  gastosAn().forEach(g => {
+    if (g.ym === ym && g.cardId && g.isCompraManualCartao && filtro(g)) jaLancado[g.cardId] = (jaLancado[g.cardId] || 0) + (Number(g.valor) || 0);
+  });
+  Object.keys(card).forEach(cid => { if (!_faturaImportada(cid, ym)) r += Math.max(0, (_mediaDe(card[cid], meses) || 0) - (jaLancado[cid] || 0)); });
   return r;
 }
 
@@ -15022,7 +15028,8 @@ function _relDrillListaHtml(gastos) {
     if (g.isFixo) tags.push('<span class="rdr-tag"><span class="mico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/></svg></span> fixo</span>');
     if (g.parcela && g.parcela.total > 1) tags.push('<span class="rdr-tag">' + g.parcela.atual + '/' + g.parcela.total + '</span>');
     if (g.isFixoProjetado || g.isParcelaProjetada) tags.push('<span class="rdr-tag">proj</span>');
-    if (g.pago === false && !g.isFixoProjetado && !g.isParcelaProjetada) tags.push('<span class="rdr-tag">a pagar</span>');
+    if (g.isCompraManualCartao) tags.push('<span class="rdr-tag">aguarda fatura</span>'); /* v0.86.0 */
+    else if (g.pago === false && !g.isFixoProjetado && !g.isParcelaProjetada) tags.push('<span class="rdr-tag">a pagar</span>');
     { const _dv = _divididoChipHtml(g); if (_dv) tags.push(_dv); } /* v0.85.0 */
     const m = state.members[g.categoria];
     const card = g.cardId ? state.cards.find(c => c.id === g.cardId) : null;
@@ -17659,6 +17666,75 @@ function obterDataVencimentoFatura(card, ym) {
   return `${ym}-${String(dia).padStart(2, '0')}`;
 }
 
+/* ===== v0.86.0 — compra de cartão lançada à mão =====
+   A compra entra na fatura em que será cobrada (fechamento → vencimento do cartão),
+   fica marcada como "aguarda fatura" (isCompraManualCartao, pago=false, dataCompra)
+   e é juntada ao lançamento real quando a fatura for importada. */
+function ymFaturaDaCompra(card, dataCompraISO) {
+  const [y, m, d] = String(dataCompraISO).split('-').map(Number);
+  const ymCompra = `${y}-${String(m).padStart(2, '0')}`;
+  const venc = Number(card && card.vencimento) || 1;
+  let fech = Number(card && card.fechamento) || 0;
+  if (!fech) { fech = venc - 7; if (fech <= 0) fech += 30; } /* sem fechamento cadastrado: 7 dias antes do vencimento */
+  const ultimoDia = new Date(y, m, 0).getDate();
+  /* compra antes do dia do fechamento entra na fatura que fecha neste mês; no dia ou depois, na seguinte */
+  const ymFecha = d < Math.min(fech, ultimoDia) ? ymCompra : ymAdd(ymCompra, 1);
+  /* vencimento depois do fechamento = mesmo mês; antes = mês seguinte */
+  return venc > fech ? ymFecha : ymAdd(ymFecha, 1);
+}
+
+/* compras lançadas à mão que podem ser este lançamento da fatura:
+   mesmo cartão, mesmo valor e data da compra a no máximo 3 dias */
+function acharCompraManualCartao(l, cardId, usados) {
+  return (state.gastos || []).find(g =>
+    g.isCompraManualCartao === true && g.cardId === cardId &&
+    !(usados && usados.has(g.id)) &&
+    Math.abs((Number(g.valor) || 0) - (Number(l.valor) || 0)) < 0.005 &&
+    Math.abs(_diasEntre(g.dataCompra || g.data, l.data)) <= 3
+  ) || null;
+}
+
+/* a fatura chegou: o lançamento feito à mão vira o lançamento real (sem duplicar).
+   A classificação feita à mão é mantida. */
+function juntarCompraManualComFatura(g, l, dataVenc) {
+  g.valor = l.valor;
+  g.data = dataVenc;
+  g.ym = dataVenc.slice(0, 7);
+  g.dataCompra = l.data;
+  g.descricaoBruta = l.descricaoBruta || l.descricao || '';
+  g.pago = true;
+  g.dataPagamento = dataVenc;
+  delete g.isCompraManualCartao;
+  return g;
+}
+
+/* compras de cartão lançadas à mão pelo modelo antigo (contavam no mês da compra):
+   passam para a fatura em que serão cobradas. Só de dez/2026 em diante — o histórico
+   anterior não é tocado. Idempotente (depois de mover, o gasto tem dataCompra). */
+function migrarComprasManuaisCartao() {
+  let n = 0;
+  (state.gastos || []).forEach(g => {
+    if (g.pagamento !== 'cartao' || !g.cardId || g.descricaoBruta || g.dataCompra) return;
+    if (g.parcela || g.isFixo || g.parentFixoId || g.isFixoProjetado || g.isAjuste || g.isPagamentoFatura) return;
+    if (!g.data || g.data < '2026-12-01') return;
+    const card = (state.cards || []).find(c => c.id === g.cardId);
+    if (!card) return;
+    const ymF = ymFaturaDaCompra(card, g.data);
+    if (!(ymF > g.ym)) return;
+    const ymAntigo = g.ym;
+    g.dataCompra = g.data;
+    g.ym = ymF;
+    g.data = obterDataVencimentoFatura(card, ymF);
+    g.pago = false;
+    g.dataPagamento = null;
+    g.isCompraManualCartao = true;
+    recalcularPagamentoFatura(g.cardId, ymAntigo);
+    recalcularPagamentoFatura(g.cardId, ymF);
+    n++;
+  });
+  return n;
+}
+
 function calcularTotalFatura(cardId, ym) {
   /* Soma a fatura excluindo pagamentos técnicos (cardId=null) e ajustes. */
   return state.gastos
@@ -18203,7 +18279,8 @@ function renderGastoRow(g) {
   const [y, mm, dd] = g.data.split('-');
   const flags = [];
   if (g.categoriaPendente) flags.push('<span class="gr-flag pendente-cat">⚠ identificar</span>');
-  if (g.pago === false) flags.push('<span class="gr-flag pendente"><span class="ico-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>a pagar</span>');
+  if (g.isCompraManualCartao) flags.push('<span class="gr-flag pendente"><span class="ico-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>aguarda fatura</span>'); /* v0.86.0 */
+  else if (g.pago === false) flags.push('<span class="gr-flag pendente"><span class="ico-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>a pagar</span>');
   /* Tag "auto" suave para fixos que não precisam de check-in (cartão / débito automático) */
   if (g.isFixo && (g.pagamento === 'cartao' || g.pagamento === 'debito')) {
     flags.push('<span class="gr-flag auto">auto</span>');
@@ -18368,7 +18445,7 @@ function openGastoForm(id, defaultCategoria, opts) {
 
       <div>
         <label>Data</label>
-        <input type="date" id="g_data" value="${g.data}">
+        <input type="date" id="g_data" value="${(editing && editing.isCompraManualCartao && editing.dataCompra) || g.data}">
       </div>
 
       ${(!editing || !editing.parentFixoId) ? `
@@ -18405,6 +18482,11 @@ function openGastoForm(id, defaultCategoria, opts) {
           ${state.cards.length === 0 ? '<div class="muted" style="font-size:13px;padding:6px 0;">Nenhum cartão cadastrado. Vá em Config → Cartões para adicionar.</div>' : state.cards.map(c => `
             <button type="button" class="chip ${c.id === g.cardId ? 'selected' : ''}" data-cid="${c.id}" style="${c.id === g.cardId ? `background:${c.cor};border-color:${c.cor};color:#fff;` : ''}">💳 ${escapeHtml(c.nome)}</button>
           `).join('')}
+        </div>
+        <div id="g_faturaBox" style="display:none;margin-top:12px;">
+          <label>Entra na fatura de</label>
+          <select id="g_faturaYm"></select>
+          <div class="muted" style="font-size:12px;margin-top:4px;line-height:1.4;">Conta no mês em que a fatura é paga. Quando a fatura for importada, o app pergunta se é a mesma compra, para não lançar duas vezes.</div>
         </div>
       </div>
 
@@ -18700,6 +18782,7 @@ function openGastoForm(id, defaultCategoria, opts) {
       p.classList.toggle('selected', p.dataset.pay === state_pagamento);
     });
     document.getElementById('g_cardSection').style.display = state_pagamento === 'cartao' ? 'block' : 'none';
+    updFaturaUI(false);
     /* Conta de pagamento aparece para manual e débito automático */
     document.getElementById('g_contaSection').style.display = (state_pagamento === 'manual' || state_pagamento === 'debito') ? 'block' : 'none';
     /* Lembrete só para manual e somente se for fixo */
@@ -18712,10 +18795,44 @@ function openGastoForm(id, defaultCategoria, opts) {
     p.onclick = () => { state_pagamento = p.dataset.pay; updatePagamentoUI(); };
   });
 
+  /* v0.86.0 — compra de cartão lançada à mão: em qual fatura entra */
+  function _fatAtiva() {
+    const fx = document.getElementById('g_isFixo');
+    return state_pagamento === 'cartao' && !!state_cardId && !(fx && fx.checked)
+      && (!editing || editing.isCompraManualCartao === true);
+  }
+  var _fatIniciada; /* var sem valor inicial: updatePagamentoUI chama updFaturaUI antes desta linha */
+  function updFaturaUI(recalcular) {
+    const box = document.getElementById('g_faturaBox');
+    const sel = document.getElementById('g_faturaYm');
+    if (!box || !sel) return;
+    const card = state_cardId ? state.cards.find(c => c.id === state_cardId) : null;
+    const dataCompra = document.getElementById('g_data').value;
+    if (!_fatAtiva() || !card || !dataCompra) { box.style.display = 'none'; return; }
+    const sugerido = ymFaturaDaCompra(card, dataCompra);
+    let escolhido = sugerido;
+    if (!recalcular && _fatIniciada && sel.value) escolhido = sel.value;
+    else if (!_fatIniciada && editing && editing.isCompraManualCartao && editing.cardId === state_cardId) escolhido = editing.ym;
+    _fatIniciada = true;
+    const ymCompra = dataToYM(dataCompra);
+    const ops = [ymCompra, ymAdd(ymCompra, 1), ymAdd(ymCompra, 2)];
+    if (ops.indexOf(escolhido) < 0) ops.push(escolhido);
+    ops.sort();
+    sel.innerHTML = ops.map(y => {
+      const v = obterDataVencimentoFatura(card, y).split('-');
+      const rot = MESES_PT_ABBR[Number(y.split('-')[1]) - 1].toLowerCase() + '/' + y.slice(2, 4) + ' · vence ' + v[2] + '/' + v[1] + (y === sugerido ? ' (pelo fechamento do cartão)' : '');
+      return `<option value="${y}" ${y === escolhido ? 'selected' : ''}>${rot}</option>`;
+    }).join('');
+    box.style.display = 'block';
+  }
+  document.getElementById('g_data').addEventListener('change', () => updFaturaUI(true));
+  { const _fx = document.getElementById('g_isFixo'); if (_fx) _fx.addEventListener('change', () => updFaturaUI(false)); }
+
   /* Cartões */
   document.querySelectorAll('#g_cards .chip[data-cid]').forEach(c => {
     c.onclick = () => {
       state_cardId = c.dataset.cid;
+      updFaturaUI(true);
       document.querySelectorAll('#g_cards .chip').forEach(x => {
         x.classList.remove('selected');
         x.style.background = '';
@@ -18799,6 +18916,16 @@ function openGastoForm(id, defaultCategoria, opts) {
     /* v0.85.0: as partes não podem passar do total */
     const partesOk = _partesLimpas(state_partes, valor);
     if (partesOk === null) { toast('As partes da divisão passam do total — ajuste a divisão', 'error'); return; }
+    /* v0.86.0: compra de cartão lançada à mão — "data" é a data da compra; o gasto conta na fatura escolhida */
+    let _cmc = null;
+    if (_fatAtiva()) {
+      const _card = state.cards.find(c => c.id === state_cardId);
+      const _sel = document.getElementById('g_faturaYm');
+      if (_card) {
+        const _ymF = (_sel && _sel.value) || ymFaturaDaCompra(_card, data);
+        _cmc = { ymFatura: _ymF, dataFatura: obterDataVencimentoFatura(_card, _ymF), dataCompra: data };
+      }
+    }
 
     if (editing) {
       /* Editar lançamento existente. Se for um CLONE de fixo replicado e o usuário
@@ -18833,8 +18960,8 @@ function openGastoForm(id, defaultCategoria, opts) {
         identificacao,
         nome,
         valor,
-        data,
-        ym: dataToYM(data),
+        data: _cmc ? _cmc.dataFatura : data,
+        ym: _cmc ? _cmc.ymFatura : dataToYM(data),
         pagamento: state_pagamento,
         cardId: state_pagamento === 'cartao' ? state_cardId : null,
         contaId: contaIdFinal,
@@ -18843,6 +18970,15 @@ function openGastoForm(id, defaultCategoria, opts) {
         isInvest: investFlag,
         categoriaPendente: false  /* edição manual sempre marca como identificado */
       });
+      /* v0.86.0: compra de cartão à mão — guarda a data da compra; se deixou de ser
+         compra avulsa de cartão, volta a ser um gasto comum na data informada */
+      if (_cmc) editing.dataCompra = _cmc.dataCompra;
+      else if (editing.isCompraManualCartao) {
+        delete editing.isCompraManualCartao;
+        delete editing.dataCompra;
+        editing.pago = true;
+        editing.dataPagamento = data;
+      }
       /* v0.85.0: divisão — e, se for parcela, oferece levar às próximas parcelas projetadas */
       const _partesAntes = JSON.stringify(editing.partes || []);
       _aplicarPartes(editing, partesOk);
@@ -18957,27 +19093,30 @@ function openGastoForm(id, defaultCategoria, opts) {
           identificacao,
           nome,
           valor,
-          data,
-          ym,
+          data: _cmc ? _cmc.dataFatura : data,
+          ym: _cmc ? _cmc.ymFatura : ym,
           cardId: state_pagamento === 'cartao' ? state_cardId : null,
           contaId: contaIdFinal,
           pagamento: state_pagamento,
           isFixo: false,
           isInvest: investFlag,
           observacao: obs,
-          pago: true,
-          dataPagamento: data,
+          pago: _cmc ? false : true,
+          dataPagamento: _cmc ? null : data,
+          ...(_cmc ? { dataCompra: _cmc.dataCompra, isCompraManualCartao: true } : {}), /* v0.86.0 */
           ...(partesOk.length ? { partes: partesOk } : {}) /* v0.85.0 */
         });
+        if (_cmc) recalcularPagamentoFatura(state_cardId, _cmc.ymFatura);
       }
       saveState(state);
       sheet.close();
       /* Vai para o mês e categoria do lançamento criado (se for família) */
+      const _ymDest = (_cmc && !isFixo) ? _cmc.ymFatura : ym;
       if (state_categoria !== 'tiago') {
-        famCurrentYM = ym;
+        famCurrentYM = _ymDest;
         activeFamiliaTab = state_categoria;
       } else {
-        tiagoCurrentYM = ym;
+        tiagoCurrentYM = _ymDest;
       }
     }
     /* Re-renderiza todas as views que podem estar mostrando este gasto.
@@ -18986,7 +19125,8 @@ function openGastoForm(id, defaultCategoria, opts) {
     try { if (state_categoria === 'tiago') renderTiagoView(); else renderFamiliaSubtabs(); } catch (e) {}
     try { renderContas(); } catch (e) {}
     renderConfigCounts();
-    toast(editing ? 'Gasto atualizado' : 'Gasto adicionado', 'success');
+    const _fatTxt = (_cmc && !isFixo) ? ' · fatura de ' + MESES_PT_ABBR[Number(_cmc.ymFatura.split('-')[1]) - 1].toLowerCase() + '/' + _cmc.ymFatura.slice(2, 4) : '';
+    toast((editing ? 'Gasto atualizado' : 'Gasto adicionado') + _fatTxt, 'success');
   };
 
   /* Cancelar / Excluir */
@@ -20261,7 +20401,7 @@ function _ffDados() {
         porYm[y] = { tipo: 'real', conhecido: doMes.reduce((a, g) => a + (Number(g.valor) || 0), 0), estimado: 0, itens: doMes, recorrentes: [] };
       } else {
         const _vistos = new Set();
-        const conhecidos = doMes.filter(g => g.parcela || g.isParcelaProjetada || g.parentFixoId || g.isFixoProjetado).filter(g => {
+        const conhecidos = doMes.filter(g => g.parcela || g.isParcelaProjetada || g.parentFixoId || g.isFixoProjetado || g.isCompraManualCartao).filter(g => {
           if (!g.parcela) return true;
           const k = normNome(g.nome || g.descricaoBruta || '') + '|' + g.parcela.total + '|' + (Number(g.valor) || 0).toFixed(2);
           if (_vistos.has(k)) return false; /* parcela repetida no mesmo mês conta uma vez */
@@ -22400,9 +22540,46 @@ function renderRevisao() {
       });
       if (!ok) return;
     }
-    aplicarLancamentosImportados(ativos, revisaoState.cardId);
+    /* v0.86.0: compra já lançada à mão? pergunta uma a uma antes de juntar */
+    const _cardIdRev = revisaoState.cardId;
+    const _usados = new Set();
+    for (const l of ativos) {
+      delete l._manualId;
+      if (l.excluido || l.parcela) continue;
+      const m = acharCompraManualCartao(l, _cardIdRev, _usados);
+      if (!m) continue;
+      const _br = (iso) => { const p = String(iso || '').split('-'); return p[2] + '/' + p[1]; };
+      const mesma = await askConfirm({
+        title: 'Compra já lançada à mão?',
+        message: `Na fatura: ${l.descricao} · ${_br(l.data)} · ${fmtBRL(l.valor)}. Você lançou à mão: ${m.nome || m.subcategoria} · ${_br(m.dataCompra || m.data)} · ${fmtBRL(m.valor)}. É a mesma compra?`,
+        confirmLabel: 'É a mesma', cancelLabel: 'São duas'
+      });
+      if (mesma) { l._manualId = m.id; _usados.add(m.id); }
+    }
+    const _ymVencRev = revisaoState.dataVencimento.slice(0, 7);
+    aplicarLancamentosImportados(ativos, _cardIdRev);
     sheet.close();
     revisaoState = null;
+    /* compras lançadas à mão para esta fatura (ou anterior) que não vieram nela */
+    const _sobras = state.gastos.filter(g => g.isCompraManualCartao && g.cardId === _cardIdRev && g.ym <= _ymVencRev);
+    if (_sobras.length) {
+      const _cardRev = state.cards.find(c => c.id === _cardIdRev);
+      const lista = _sobras.slice(0, 4).map(g => `${g.nome || g.subcategoria} ${fmtBRL(g.valor)}`).join('; ') + (_sobras.length > 4 ? '…' : '');
+      const passar = await askConfirm({
+        title: _sobras.length === 1 ? '1 compra à mão não veio nesta fatura' : `${_sobras.length} compras à mão não vieram nesta fatura`,
+        message: `${lista}. Passar para a próxima fatura? (Se o valor cobrado foi diferente do que você lançou, escolha "Deixar" e ajuste o lançamento.)`,
+        confirmLabel: 'Passar para a próxima', cancelLabel: 'Deixar'
+      });
+      if (passar && _cardRev) {
+        const ymProx = ymAdd(_ymVencRev, 1);
+        const ymsAnt = new Set(_sobras.map(g => g.ym));
+        _sobras.forEach(g => { g.ym = ymProx; g.data = obterDataVencimentoFatura(_cardRev, ymProx); });
+        ymsAnt.forEach(y => recalcularPagamentoFatura(_cardIdRev, y));
+        recalcularPagamentoFatura(_cardIdRev, ymProx);
+        saveState(state);
+        renderCartoes();
+      }
+    }
   };
 
   document.querySelectorAll('[data-rev-item]').forEach(el => {
@@ -22935,6 +23112,8 @@ function aplicarLancamentosImportados(lancs, cardId) {
   let novos = 0;
   let pendentesCount = 0;
   let aliasesAprendidos = 0;
+  let juntados = 0;               /* v0.86.0 */
+  const ymsManuais = new Set();   /* faturas de onde saíram compras lançadas à mão */
 
   lancs.forEach(l => {
     if (l.excluido) return;
@@ -22959,6 +23138,21 @@ function aplicarLancamentosImportados(lancs, cardId) {
     const dataCompraBR = `${cDd}/${cMm}`;
     let observacao = `compra ${dataCompraBR}`;
     if (l.parcela) observacao += ` · parcela ${l.parcela.atual}/${l.parcela.total}`;
+
+    /* v0.86.0: compra que já estava lançada à mão (confirmada na revisão) — o lançamento
+       existente vira o real, com a classificação feita à mão; nada é criado */
+    if (l._manualId) {
+      const gm = state.gastos.find(g => g.id === l._manualId && g.isCompraManualCartao);
+      if (gm) {
+        ymsManuais.add(gm.ym);
+        juntarCompraManualComFatura(gm, l, dataVenc);
+        if (!gm.observacao) gm.observacao = observacao;
+        if (gm.categoria && gm.subcategoria) aprenderAlias(gm.descricaoBruta, gm.categoria, gm.subcategoria, gm.grupoId || null, null, gm.identificacao || null, false, gm.valor);
+        novos++;
+        juntados++;
+        return;
+      }
+    }
 
     const novoGasto = {
       id: uid(),
@@ -23004,14 +23198,16 @@ function aplicarLancamentosImportados(lancs, cardId) {
     if (l.excluido) return;
     ymsAfetados.add(ymVenc);
   });
+  ymsManuais.forEach(ym => ymsAfetados.add(ym));
   ymsAfetados.forEach(ym => recalcularPagamentoFatura(cardId, ym));
 
   saveState(state);
   renderCartoes();
+  const _jt = juntados > 0 ? ` · ${juntados} já lançado${juntados === 1 ? '' : 's'} à mão` : '';
   if (pendentesCount > 0) {
-    toast(`${novos} lançamentos aplicados (${pendentesCount} pendentes)`, 'success');
+    toast(`${novos} lançamentos aplicados (${pendentesCount} pendentes)${_jt}`, 'success');
   } else {
-    toast(`${novos} lançamentos aplicados`, 'success');
+    toast(`${novos} lançamentos aplicados${_jt}`, 'success');
   }
 }
 
@@ -25658,6 +25854,7 @@ function bootApp() {
   /* v0.14.0: migra parcelas existentes (gera parcelaChave + materializa faltantes)
      e replica fixos pros próximos 12 meses. Tudo idempotente. */
   migrarParcelasV014();
+  try { if (migrarComprasManuaisCartao() > 0) saveState(state); } catch (e) { console.warn('migrarComprasManuaisCartao', e); }
   processarFixosProjetados(12);
   /* v0.15.0: dispara pagamentos automáticos de faturas vencidas (cartões com
      debitoAutomatico=true). Cria saída técnica na contaPagamentoId. Idempotente. */
