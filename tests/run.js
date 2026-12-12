@@ -274,5 +274,17 @@ const perto = (a, b) => Math.abs(a - b) < 0.005;
   global.state = antes;
 }
 
+/* ---------- v0.86.0 · gasto dividido por inteiro ---------- */
+{
+  eval(['_r2', '_partePrincipalSeCobreTudo'].map(n => { try { return grab(n); } catch (e) { return ''; } }).join('\n'));
+  const bud = { valor: 60, categoria: 'casa', subcategoria: 'Pet', nome: 'remédio' };
+  const eu = { valor: 90.5, categoria: 'tiago', subcategoria: 'Saúde', nome: 'pessoal' };
+  const pp = _partePrincipalSeCobreTudo([bud, eu], 150.5);
+  t(pp && pp.categoria === 'tiago' && pp.subcategoria === 'Saúde', 'divisão: partes somam o total — vale a maior parte');
+  t(_partePrincipalSeCobreTudo([bud], 150.5) === null, 'divisão: sobrou restante — o gasto total ainda precisa de classificação');
+  t(_partePrincipalSeCobreTudo([bud, { valor: 90.5, categoria: 'tiago', subcategoria: '' }], 150.5) === null, 'divisão: parte sem tipo de gasto não conta');
+  t(_partePrincipalSeCobreTudo([], 10) === null && _partePrincipalSeCobreTudo(null, 10) === null, 'divisão: sem partes');
+}
+
 console.log(`testes: ${ok} ok, ${falhas} falha(s)`);
 process.exit(falhas ? 1 : 0);

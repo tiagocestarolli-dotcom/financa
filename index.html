@@ -5905,7 +5905,7 @@ html:not([data-theme="escuro"]) .cat-empty, html:not([data-theme="escuro"]) .emp
 
 <div style="height: 28px;"></div>
 <div class="center muted" id="appVersionTag" style="font-size:12px;">
-  Finança · v0.86.0 · Compra de cartão lançada à mão passa a contar na fatura em que será cobrada (pelo fechamento do cartão), aparece como "aguarda fatura" e nas faturas futuras; ao importar a fatura, o app pergunta se é a mesma compra e junta sem duplicar · v0.85.2 · PIX para Marina, Heitor ou Juliana: a pessoa escrita no PIX vence uma memória por valor de outra pessoa ainda não confirmada 3 vezes (o PIX de R$ 100 para a Marina vinha sugerido como Tiago › Transporte); aviso de lançamento parecido só para valor igual em até 4 dias (era 7) · v0.85.1 · Fila do extrato não decide mais sozinha por valor: valor igual não ignora o lançamento nem dá baixa em conta pendente — a linha mostra o que o app achou e o botão diz o que vai acontecer (incluir, incluir como novo, dar baixa), sem tela extra; cada linha mostra pessoa, tipo de gasto, grupo e o nome com que o gasto será gravado; memória de compras no débito corrigida ("DÉBITO" deixou de ser a chave de todas as compras — acabou o nome "Vitalia" em tudo); PIX para Marina, Heitor ou Juliana sugere a pessoa e você escolhe o tipo de gasto; PIX para a mesma pessoa só é automático quando o valor exato já foi confirmado 3 vezes; conciliação do extrato não acusa mais diferença pelos lançamentos do dia ainda sem saldo · v0.85.0 · Lançamento dividido: botão "dividir" no gasto (ao lançar ou editar), na fila do extrato e na revisão da fatura — separa parte do valor para outra pessoa ou outro tipo de gasto (ex.: whey do Tiago ou ração do Bud dentro da compra do supermercado) sem mudar o total, que continua batendo com o extrato; o restante fica na classificação do gasto; Início, listas e relatórios contam cada parte onde ela pertence; chip "dividido" na linha mostra as partes; parcelas futuras herdam a divisão · v0.84.1 · Cabeçalho dos relatórios: valores grandes não saem mais do cartão no celular (em tela estreita os três valores ficam um embaixo do outro) · v0.84.0 · Dados divididos por mês na nuvem (gastos, entradas e transferências num documento por mês; o limite de 1 MB passa a valer para cada um), com cópia completa automática antes da divisão; cópia na nuvem diária e antes de cada importação de extrato ou fatura, últimas 14, guardada em pedaços · v0.83.0 · Sincronização: quando os dois aparelhos mudam o mesmo item, fica a versão gravada por último (antes ficava a do aparelho que abria depois, mesmo desatualizado); diário de cada sincronização e Auditoria de sincronização em Config › Backup & dados, com saldo por conta, item a item (sumiu, novo, mudou) e restaurar; tamanho dos dados na nuvem com o limite de 1 MB · v0.82.4 · Classificar (fila do extrato): o miolo rola e os botões salvar e cancelar ficam sempre visíveis · v0.82.3 · Extrato Itaú no layout novo (nov/2026): saldo do dia não vira mais entrada, descrições em várias linhas são lidas (antes sumiam), PIX agendados e linhas do mês anterior ficam fora, rendimento reconhecido, aplicação/resgate e transferência para você mesmo ignorados por padrão, conciliação de saldo · v0.82.2 · Listas de Configurações legíveis no celular (gastos fixos, grupos, subcategorias, fontes, investimentos): nome inteiro em até duas linhas, valor ao lado e botões numa linha própria; títulos dos quadros de explicação visíveis · v0.82.1 · IR no Fluxo de Caixa: Marina e Heitor como seus dependentes; a Juliana aparece à parte, fora do total da sua declaração · v0.82.0 · Orçamento por tipo de gasto: limite mensal da família por subcategoria (Config › Planejamento, ou no detalhe do tipo de gasto), com o anel do Início mostrando quanto já foi usado e o detalhe mostrando quanto resta e se a projeção passa do limite · Fluxo de Caixa com a taxa de poupança (mês a mês e média dos meses fechados, investimento conta como poupado) e os gastos dedutíveis no IR do ano por pessoa (saúde sem teto, educação com teto de R$ 3.561,50) · v0.81.0 · Fluxo de Caixa trata o mês em curso como parcial (sem alerta de saldo negativo, com a média de entradas como referência); tela Gastos & Saídas sem o top 10 e o top nomes repetidos, grupos e identificações só quando existem · Relatórios na identidade navy: capa navy com fios dourados, títulos em Marcellus sem emoji, valores em cor neutra (coral só para alerta), texto secundário com contraste adequado; Fluxo de Caixa abre com o Tiago incluído; coluna Média preenchida no quem gastou · Relatório da família abre com o painel do Início: total com média, projeção e pago × a pagar, colunas dos 6 meses + o mês com valores, painéis por pessoa e por tipo de gasto (com quem gastou); capa com os mesmos rótulos da tela · Projeção do mês usa as faturas: com a fatura do cartão já importada, o cartão entra pelo valor real e só o débito é projetado pela média; cartão sem fatura ainda soma a média dele · Faturas futuras: na aba Cartões, quanto cada fatura vai custar nos próximos 12 meses (parcelas e fixos registrados + assinaturas estimadas), detalhe por mês e parcelamentos em curso com o mês em que terminam · Olho único no topo do Início: esconde e mostra todos os valores da família de uma vez (total, colunas, cartões, pessoa, listas) e fica sempre visível · Médias a partir de maio/2026: meses anteriores (só entradas de IR e gastos de teste) continuam nos gráficos mas ficam fora de médias, tendências e projeções — ajustável em Config · Cópias de segurança na nuvem: cópia automática semanal dos dados na sua conta (últimas 8), "fazer uma cópia agora" e restaurar em Config › Backup & dados · Correções da auditoria: estornos pareados no Sicoob e BTG, ano certo nas faturas de janeiro, Início atualiza ao reclassificar, app mais leve (sem Chart.js, PDF.js sob demanda), textos do regime do cartão · Início: total separado em pago × a pagar (toque abre as contas do mês) · cartão "Contas a vencer" com atrasadas, vence hoje e próximos 3 dias, e botão pagar · Sincronização: fim do loop "Dados atualizados de outro dispositivo" (comparação canônica, eco da própria gravação reconhecido) e baixa de pagamento que não pegava · projeção não conta mais os fixos duas vezes · Valores nas colunas dos gráficos do Início (rótulo curto em cima de cada coluna; tocar ou passar o mouse mostra o valor cheio, e no mês atual realizado + projeção) · Início: colunas dos últimos meses da pessoa selecionada (Casa, Marina, Heitor, Juliana) abaixo das abas, com realizado, projeção e média, animadas a cada troca · Início: linha de tendência substituída por colunas dos últimos 6 meses + atual (realizado sólido, projeção hachurada, média tracejada) · extrato e listas cronológicas legíveis nos sheets, com logos dos bancos e ícones de traço · Listas por subcategoria em caixas escuras (Início e Meus Gastos) · abertura em navy com barras da paleta · Logos do Itaú, Sicoob e BTG nas contas (lista, detalhe, chips de conta e resumo de importação) · Sheets e formulários em navy: campos escuros com foco dourado, chips e subcategorias com as cores da paleta (seleção na cor da pessoa, invest em azul), botão principal dourado · chip "— sem grupo —" legível · ícones de pessoa no formulário de gasto</div>
+  Finança · v0.86.0 · Compra de cartão lançada à mão passa a contar na fatura em que será cobrada (pelo fechamento do cartão), aparece como "aguarda fatura" e nas faturas futuras; ao importar a fatura, o app pergunta se é a mesma compra e junta sem duplicar · Gasto dividido por inteiro (as partes somam o total) não pede mais a classificação do gasto total · v0.85.2 · PIX para Marina, Heitor ou Juliana: a pessoa escrita no PIX vence uma memória por valor de outra pessoa ainda não confirmada 3 vezes (o PIX de R$ 100 para a Marina vinha sugerido como Tiago › Transporte); aviso de lançamento parecido só para valor igual em até 4 dias (era 7) · v0.85.1 · Fila do extrato não decide mais sozinha por valor: valor igual não ignora o lançamento nem dá baixa em conta pendente — a linha mostra o que o app achou e o botão diz o que vai acontecer (incluir, incluir como novo, dar baixa), sem tela extra; cada linha mostra pessoa, tipo de gasto, grupo e o nome com que o gasto será gravado; memória de compras no débito corrigida ("DÉBITO" deixou de ser a chave de todas as compras — acabou o nome "Vitalia" em tudo); PIX para Marina, Heitor ou Juliana sugere a pessoa e você escolhe o tipo de gasto; PIX para a mesma pessoa só é automático quando o valor exato já foi confirmado 3 vezes; conciliação do extrato não acusa mais diferença pelos lançamentos do dia ainda sem saldo · v0.85.0 · Lançamento dividido: botão "dividir" no gasto (ao lançar ou editar), na fila do extrato e na revisão da fatura — separa parte do valor para outra pessoa ou outro tipo de gasto (ex.: whey do Tiago ou ração do Bud dentro da compra do supermercado) sem mudar o total, que continua batendo com o extrato; o restante fica na classificação do gasto; Início, listas e relatórios contam cada parte onde ela pertence; chip "dividido" na linha mostra as partes; parcelas futuras herdam a divisão · v0.84.1 · Cabeçalho dos relatórios: valores grandes não saem mais do cartão no celular (em tela estreita os três valores ficam um embaixo do outro) · v0.84.0 · Dados divididos por mês na nuvem (gastos, entradas e transferências num documento por mês; o limite de 1 MB passa a valer para cada um), com cópia completa automática antes da divisão; cópia na nuvem diária e antes de cada importação de extrato ou fatura, últimas 14, guardada em pedaços · v0.83.0 · Sincronização: quando os dois aparelhos mudam o mesmo item, fica a versão gravada por último (antes ficava a do aparelho que abria depois, mesmo desatualizado); diário de cada sincronização e Auditoria de sincronização em Config › Backup & dados, com saldo por conta, item a item (sumiu, novo, mudou) e restaurar; tamanho dos dados na nuvem com o limite de 1 MB · v0.82.4 · Classificar (fila do extrato): o miolo rola e os botões salvar e cancelar ficam sempre visíveis · v0.82.3 · Extrato Itaú no layout novo (nov/2026): saldo do dia não vira mais entrada, descrições em várias linhas são lidas (antes sumiam), PIX agendados e linhas do mês anterior ficam fora, rendimento reconhecido, aplicação/resgate e transferência para você mesmo ignorados por padrão, conciliação de saldo · v0.82.2 · Listas de Configurações legíveis no celular (gastos fixos, grupos, subcategorias, fontes, investimentos): nome inteiro em até duas linhas, valor ao lado e botões numa linha própria; títulos dos quadros de explicação visíveis · v0.82.1 · IR no Fluxo de Caixa: Marina e Heitor como seus dependentes; a Juliana aparece à parte, fora do total da sua declaração · v0.82.0 · Orçamento por tipo de gasto: limite mensal da família por subcategoria (Config › Planejamento, ou no detalhe do tipo de gasto), com o anel do Início mostrando quanto já foi usado e o detalhe mostrando quanto resta e se a projeção passa do limite · Fluxo de Caixa com a taxa de poupança (mês a mês e média dos meses fechados, investimento conta como poupado) e os gastos dedutíveis no IR do ano por pessoa (saúde sem teto, educação com teto de R$ 3.561,50) · v0.81.0 · Fluxo de Caixa trata o mês em curso como parcial (sem alerta de saldo negativo, com a média de entradas como referência); tela Gastos & Saídas sem o top 10 e o top nomes repetidos, grupos e identificações só quando existem · Relatórios na identidade navy: capa navy com fios dourados, títulos em Marcellus sem emoji, valores em cor neutra (coral só para alerta), texto secundário com contraste adequado; Fluxo de Caixa abre com o Tiago incluído; coluna Média preenchida no quem gastou · Relatório da família abre com o painel do Início: total com média, projeção e pago × a pagar, colunas dos 6 meses + o mês com valores, painéis por pessoa e por tipo de gasto (com quem gastou); capa com os mesmos rótulos da tela · Projeção do mês usa as faturas: com a fatura do cartão já importada, o cartão entra pelo valor real e só o débito é projetado pela média; cartão sem fatura ainda soma a média dele · Faturas futuras: na aba Cartões, quanto cada fatura vai custar nos próximos 12 meses (parcelas e fixos registrados + assinaturas estimadas), detalhe por mês e parcelamentos em curso com o mês em que terminam · Olho único no topo do Início: esconde e mostra todos os valores da família de uma vez (total, colunas, cartões, pessoa, listas) e fica sempre visível · Médias a partir de maio/2026: meses anteriores (só entradas de IR e gastos de teste) continuam nos gráficos mas ficam fora de médias, tendências e projeções — ajustável em Config · Cópias de segurança na nuvem: cópia automática semanal dos dados na sua conta (últimas 8), "fazer uma cópia agora" e restaurar em Config › Backup & dados · Correções da auditoria: estornos pareados no Sicoob e BTG, ano certo nas faturas de janeiro, Início atualiza ao reclassificar, app mais leve (sem Chart.js, PDF.js sob demanda), textos do regime do cartão · Início: total separado em pago × a pagar (toque abre as contas do mês) · cartão "Contas a vencer" com atrasadas, vence hoje e próximos 3 dias, e botão pagar · Sincronização: fim do loop "Dados atualizados de outro dispositivo" (comparação canônica, eco da própria gravação reconhecido) e baixa de pagamento que não pegava · projeção não conta mais os fixos duas vezes · Valores nas colunas dos gráficos do Início (rótulo curto em cima de cada coluna; tocar ou passar o mouse mostra o valor cheio, e no mês atual realizado + projeção) · Início: colunas dos últimos meses da pessoa selecionada (Casa, Marina, Heitor, Juliana) abaixo das abas, com realizado, projeção e média, animadas a cada troca · Início: linha de tendência substituída por colunas dos últimos 6 meses + atual (realizado sólido, projeção hachurada, média tracejada) · extrato e listas cronológicas legíveis nos sheets, com logos dos bancos e ícones de traço · Listas por subcategoria em caixas escuras (Início e Meus Gastos) · abertura em navy com barras da paleta · Logos do Itaú, Sicoob e BTG nas contas (lista, detalhe, chips de conta e resumo de importação) · Sheets e formulários em navy: campos escuros com foco dourado, chips e subcategorias com as cores da paleta (seleção na cor da pessoa, invest em azul), botão principal dourado · chip "— sem grupo —" legível · ícones de pessoa no formulário de gasto</div>
 
   </section>
 
@@ -17149,6 +17149,16 @@ function _partesLimpas(partes, total) {
   if (soma - _r2(total) > 0.004) return null;
   return ok;
 }
+/* v0.86.0: quando as partes somam o total não sobra "restante" — então não há o que
+   classificar no gasto inteiro. Devolve a maior parte (a classificação dela passa a
+   ser a do lançamento, só para ele ter onde aparecer nas listas) ou null. */
+function _partePrincipalSeCobreTudo(partes, total) {
+  const ok = (Array.isArray(partes) ? partes : []).filter(p => p && _r2(p.valor) > 0 && p.categoria && p.subcategoria);
+  if (!ok.length) return null;
+  const soma = _r2(ok.reduce((a, p) => a + _r2(p.valor), 0));
+  if (Math.abs(_r2(total) - soma) > 0.004) return null;
+  return ok.reduce((a, p) => (_r2(p.valor) > _r2(a.valor) ? p : a), ok[0]);
+}
 /* grava (ou remove) as partes num gasto */
 function _aplicarPartes(g, partes) {
   if (partes && partes.length) g.partes = partes.map(p => Object.assign({}, p));
@@ -17221,6 +17231,7 @@ function abrirDivisaoGasto(opts) {
       const m = state.members[pr.categoria] || {};
       const resto = _r2(total - somaPartes());
       const neg = resto < -0.004;
+      if (!neg && resto <= 0.004 && somaPartes() > 0) return `<div class="dv-resto"><div><div class="dv-resto-l">sem restante · o valor está todo nas partes</div><div class="dv-resto-c">não é preciso classificar o gasto inteiro</div></div><b>${fmtBRL(0)}</b></div>`; /* v0.86.0 */
       return `<div class="dv-resto${neg ? ' neg' : ''}">
         <div><div class="dv-resto-l">${neg ? 'as partes passam do total' : 'restante · fica na classificação do gasto'}</div>
         <div class="dv-resto-c">${neg ? 'diminua algum valor' : `<i style="background:${m.cor || '#9eabc0'}"></i>${escapeHtml(m.nome || _capitalizar(pr.categoria || ''))} › ${escapeHtml(pr.subcategoria || 'a escolher')}`}</div></div>
@@ -18581,7 +18592,8 @@ function openGastoForm(id, defaultCategoria, opts) {
     const tot = parseValor(document.getElementById('g_valor').value);
     const tem = state_partes.length > 0;
     box.innerHTML = `<button type="button" class="dv-form-btn" id="g_dividir"><span class="mico"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="M12 10l-6 5v6"/><path d="M12 10l6 5v6"/></svg></span>${tem ? 'editar divisão' : 'dividir'}</button>`
-      + (tem ? _partesResumoHtml(state_partes, tot, { categoria: state_categoria, subcategoria: state_subcategoria }) : '<span class="muted" style="font-size:11.5px;">separar parte do valor para outra pessoa ou outro tipo de gasto</span>');
+      + (tem ? _partesResumoHtml(state_partes, tot, { categoria: state_categoria, subcategoria: state_subcategoria }) : '<span class="muted" style="font-size:11.5px;">separar parte do valor para outra pessoa ou outro tipo de gasto</span>')
+      + (tem && _partePrincipalSeCobreTudo(state_partes, tot) ? '<div class="muted" style="font-size:11.5px;margin-top:4px;">dividido por inteiro — não precisa escolher a subcategoria do gasto total, pode salvar</div>' : ''); /* v0.86.0 */
     document.getElementById('g_dividir').onclick = async () => {
       const total = parseValor(document.getElementById('g_valor').value);
       if (!total || total <= 0) { toast('Informe o valor total primeiro', 'error'); return; }
@@ -18893,6 +18905,9 @@ function openGastoForm(id, defaultCategoria, opts) {
     const valor = parseValor(document.getElementById('g_valor').value);
     const data = document.getElementById('g_data').value;
     const nomeRaw = document.getElementById('g_nome').value.trim();
+    /* v0.86.0: gasto dividido por inteiro — a classificação do lançamento vem da maior parte */
+    { const _pp = _partePrincipalSeCobreTudo(state_partes, valor);
+      if (_pp && !state_subcategoria) { state_categoria = _pp.categoria; state_subcategoria = _pp.subcategoria; } }
     /* Canonicaliza: se já existe um nome com a mesma forma normalizada,
        usa a versão mais frequente. Garante consistência sem o usuário precisar
        lembrar como digitou antes (Gasolina ↔ gasolina ↔ GASOLINA). */
@@ -22657,6 +22672,18 @@ function openItemAtribuicaoIndividual(itemId) {
       const r = await abrirDivisaoGasto({ total: lanc.valor, titulo: lanc.descricao, principal: () => ({ categoria: st_cat, subcategoria: st_subc }), partes: st_partes });
       if (r === null) return;
       st_partes = r;
+      /* v0.86.0: dividido por inteiro — categoria e subcategoria vêm da maior parte */
+      { const _pp = _partePrincipalSeCobreTudo(st_partes, lanc.valor);
+        if (_pp && !st_subc) {
+          st_cat = _pp.categoria; st_subc = _pp.subcategoria; st_grupo = null;
+          overlay.querySelectorAll('#indCat .chip').forEach(x => {
+            const sel = x.dataset.icat === st_cat, m = state.members[st_cat] || {};
+            x.classList.toggle('selected', sel);
+            x.style.background = sel ? m.cor : ''; x.style.borderColor = sel ? m.cor : ''; x.style.color = sel ? '#fff' : '';
+          });
+          refreshSubcAndGrupo();
+          updateOkBtn();
+        } }
       renderIndDv();
     };
   }
@@ -23127,7 +23154,7 @@ function aplicarLancamentosImportados(lancs, cardId) {
 
     const nomeFinal = canonicalizeNome(cat, subc, l.descricao);
 
-    if (!isPendente) {
+    if (!isPendente && !_partePrincipalSeCobreTudo(l.partes, l.valor)) { /* v0.86.0: dividido por inteiro não ensina memória */
       const parcelaTotal = l.parcela ? l.parcela.total : null;
       const result = aprenderAlias(l.descricaoBruta || l.descricao, cat, subc, grupoId, parcelaTotal, identificacao, isFixoFlag, l.valor);
       if (result) aliasesAprendidos++;
@@ -25172,6 +25199,15 @@ async function _rexDividir(idx) {
   const r = await abrirDivisaoGasto({ total: l.valor, titulo: l.classifManualNome || l.descricaoOriginal, principal, partes: l.partes || [] });
   if (r === null) return;
   if (r.length) l.partes = r; else delete l.partes;
+  /* v0.86.0: dividido por inteiro — a linha já fica classificada pela maior parte */
+  { const _pp = _partePrincipalSeCobreTudo(l.partes, l.valor);
+    if (_pp && !l.classifManual) {
+      l.classifManual = true;
+      l.classifManualCategoria = _pp.categoria;
+      l.classifManualSubcategoria = _pp.subcategoria;
+      l.classifManualGrupoId = null;
+      if (!l.classifManualNome) l.classifManualNome = l.descricaoOriginal;
+    } }
   salvarRascunhoRevisao();
   _rexAtualizarRow(idx);
 }
@@ -25357,7 +25393,9 @@ function aplicarLancamentosExtratoImportados(lancs, contaId, opts) {
         isFixo = l.classifManualFixo === true;
         if (l.classifManualNome && l.classifManualNome.trim()) nome = l.classifManualNome.trim();
         /* Ensina o alias pra próxima vez — incluindo o nome amigável (identificacao) e a flag de fixo */
-        if (typeof aprenderAlias === 'function') {
+        /* v0.86.0: gasto dividido por inteiro não ensina memória — a classificação do
+           lançamento é só a da maior parte, não vale para a próxima compra no mesmo lugar */
+        if (typeof aprenderAlias === 'function' && !_partePrincipalSeCobreTudo(l.partes, l.valor)) {
           const ident = (l.classifManualNome && l.classifManualNome.trim() && l.classifManualNome.trim() !== l.descricaoOriginal)
             ? l.classifManualNome.trim() : null;
           /* v0.58.0: se a memória dizia outra coisa, a correção zera a confiança
